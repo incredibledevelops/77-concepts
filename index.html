@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Incredible Studios — Content Concepts</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      fontFamily: {
+        display: ['Georgia', 'serif'],
+        body: ['system-ui', 'sans-serif'],
+        mono: ['monospace']
+      },
+      colors: {
+        brand: {
+          gold: '#C9A84C',
+          goldlight: '#E8CC85',
+          dark: '#0A0A0A',
+          card: '#111111',
+          border: '#222222',
+          muted: '#555555',
+        }
+      },
+      animation: {
+        'fade-in': 'fadeIn 0.3s ease forwards',
+        'slide-down': 'slideDown 0.35s ease forwards',
+      },
+      keyframes: {
+        fadeIn: { '0%': { opacity: 0, transform: 'translateY(8px)' }, '100%': { opacity: 1, transform: 'translateY(0)' } },
+        slideDown: { '0%': { maxHeight: '0', opacity: 0 }, '100%': { maxHeight: '2000px', opacity: 1 } }
+      }
+    }
+  }
+}
+</script>
+<style>
+  * { box-sizing: border-box; }
+  body { background: #0A0A0A; color: #E8E8E8; font-family: system-ui, sans-serif; }
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: #111; }
+  ::-webkit-scrollbar-thumb { background: #333; border-radius: 2px; }
+
+  .card-body { max-height: 0; overflow: hidden; transition: max-height 0.4s ease, opacity 0.3s ease; opacity: 0; }
+  .card-body.open { max-height: 3000px; opacity: 1; }
+  .card { transition: border-color 0.2s ease, transform 0.2s ease; }
+  .card:hover { transform: translateY(-2px); }
+  .expand-icon { transition: transform 0.3s ease; }
+  .card.expanded .expand-icon { transform: rotate(45deg); }
+
+  .filter-pill { transition: all 0.15s ease; cursor: pointer; }
+  .filter-pill.active { background: #C9A84C; color: #0A0A0A; border-color: #C9A84C; }
+
+  .series-tab { transition: all 0.15s ease; cursor: pointer; border-bottom: 2px solid transparent; }
+  .series-tab.active { border-bottom-color: #C9A84C; color: #C9A84C; }
+
+  .badge { display: inline-flex; align-items: center; font-size: 10px; font-weight: 600; letter-spacing: 0.05em; padding: 2px 8px; border-radius: 999px; text-transform: uppercase; }
+  .badge-streetwear { background: #1a1a1a; color: #aaa; border: 1px solid #333; }
+  .badge-afrocentric { background: #1a2e15; color: #6db85a; border: 1px solid #2d5020; }
+  .badge-luxury { background: #1f1a08; color: #C9A84C; border: 1px solid #3d3010; }
+  .badge-minimal { background: #111; color: #888; border: 1px solid #2a2a2a; }
+  .badge-edgy { background: #2a1010; color: #d46060; border: 1px solid #4a1a1a; }
+  .badge-futuristic { background: #0d1a2e; color: #5a9fd4; border: 1px solid #1a3050; }
+  .badge-process { background: #1a1020; color: #9b7dc8; border: 1px solid #352048; }
+  .badge-editorial { background: #101a20; color: #5a9fd4; border: 1px solid #1a3040; }
+  .badge-retro { background: #201510; color: #d4905a; border: 1px solid #402820; }
+  .badge-lifestyle { background: #101a10; color: #6db85a; border: 1px solid #204020; }
+
+  .prop-tag { background: #181818; border: 1px solid #2a2a2a; color: #aaa; font-size: 11px; padding: 3px 10px; border-radius: 6px; display: inline-block; }
+
+  .stat-card { background: linear-gradient(135deg, #141414, #111); border: 1px solid #222; }
+
+  .search-input { background: #111; border: 1px solid #2a2a2a; color: #e8e8e8; outline: none; transition: border-color 0.2s; }
+  .search-input:focus { border-color: #C9A84C; }
+  .search-input::placeholder { color: #444; }
+
+  .section-divider { border-color: #1e1e1e; }
+  .section-label { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: #555; font-weight: 600; }
+
+  .gold { color: #C9A84C; }
+  .gold-border { border-color: #C9A84C !important; }
+
+  @media (max-width: 640px) {
+    .grid-cols-resp { grid-template-columns: 1fr; }
+  }
+  @media (min-width: 641px) and (max-width: 1024px) {
+    .grid-cols-resp { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (min-width: 1025px) {
+    .grid-cols-resp { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  .platform-tag { font-size: 11px; padding: 2px 8px; border-radius: 4px; background: #161616; border: 1px solid #252525; color: #888; }
+  .tip-box { background: #0f0f0f; border-left: 2px solid #C9A84C; padding: 10px 14px; border-radius: 0 6px 6px 0; }
+
+  #loading { position: fixed; inset: 0; background: #0A0A0A; display: flex; align-items: center; justify-content: center; z-index: 100; }
+  .loader-ring { width: 40px; height: 40px; border: 2px solid #222; border-top-color: #C9A84C; border-radius: 50%; animation: spin 0.7s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body class="min-h-screen">
+
+<div id="loading">
+  <div class="text-center">
+    <div class="loader-ring mx-auto mb-4"></div>
+    <p class="text-sm text-gray-600 font-mono">Loading 77 concepts...</p>
+  </div>
+</div>
+
+<div id="app" style="display:none">
+
+<!-- HEADER -->
+<header class="border-b border-brand-border sticky top-0 z-50" style="background:rgba(10,10,10,0.95);backdrop-filter:blur(12px)">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-4">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-full flex items-center justify-center" style="background:#C9A84C">
+        <span class="text-black text-xs font-bold">CS</span>
+      </div>
+      <div>
+        <h1 class="text-sm font-semibold tracking-wide">Incredible Studios</h1>
+        <p class="text-xs" style="color:#555">Content Concept Library</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-3">
+      <span class="text-xs font-mono gold">77 Concepts</span>
+      <button id="toggle-theme" class="text-xs px-3 py-1.5 rounded border border-gray-700 text-gray-400 hover:border-gray-500 transition-colors">
+        Export All
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+
+  <!-- HERO -->
+  <div class="mb-10">
+    <p class="text-xs font-mono gold tracking-widest mb-3">FULL PRODUCTION PLAYBOOK</p>
+    <h2 class="text-3xl sm:text-4xl font-display mb-3" style="letter-spacing:-0.02em">77 Shoot Concepts<br><span style="color:#444">for Incredible Studios.</span></h2>
+    <p class="text-sm" style="color:#666;max-width:560px">Every concept includes full production breakdown — props, lighting, camera direction, editing style, platform fit, and a pro tip. Click any card to expand.</p>
+  </div>
+
+  <!-- STATS -->
+  <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
+    <div class="stat-card rounded-xl p-4">
+      <div class="text-2xl font-semibold" id="stat-showing">77</div>
+      <div class="text-xs mt-1" style="color:#555">Showing</div>
+    </div>
+    <div class="stat-card rounded-xl p-4">
+      <div class="text-2xl font-semibold gold">6</div>
+      <div class="text-xs mt-1" style="color:#555">Aesthetics</div>
+    </div>
+    <div class="stat-card rounded-xl p-4">
+      <div class="text-2xl font-semibold">4</div>
+      <div class="text-xs mt-1" style="color:#555">Series</div>
+    </div>
+    <div class="stat-card rounded-xl p-4">
+      <div class="text-2xl font-semibold">4</div>
+      <div class="text-xs mt-1" style="color:#555">Platforms</div>
+    </div>
+  </div>
+
+  <!-- SEARCH -->
+  <div class="mb-5">
+    <input type="text" id="search" placeholder="Search concepts, props, aesthetics, vibes..." class="search-input w-full rounded-xl px-4 py-3 text-sm" />
+  </div>
+
+  <!-- SERIES TABS -->
+  <div class="flex gap-0 mb-5 border-b border-gray-800 overflow-x-auto">
+    <button class="series-tab active px-4 py-2.5 text-sm whitespace-nowrap" data-series="all">All 77</button>
+    <button class="series-tab px-4 py-2.5 text-sm whitespace-nowrap text-gray-500" data-series="original">Original 40</button>
+    <button class="series-tab px-4 py-2.5 text-sm whitespace-nowrap text-gray-500" data-series="process">Process &amp; Studio</button>
+    <button class="series-tab px-4 py-2.5 text-sm whitespace-nowrap text-gray-500" data-series="editorial">Editorial</button>
+    <button class="series-tab px-4 py-2.5 text-sm whitespace-nowrap text-gray-500" data-series="retro">Retro-Futurism</button>
+    <button class="series-tab px-4 py-2.5 text-sm whitespace-nowrap text-gray-500" data-series="lifestyle">Lifestyle</button>
+  </div>
+
+  <!-- AESTHETIC FILTERS -->
+  <div class="flex flex-wrap gap-2 mb-6">
+    <button class="filter-pill active text-xs px-4 py-1.5 rounded-full border border-gray-700 text-gray-400" data-filter="all">All</button>
+    <button class="filter-pill text-xs px-4 py-1.5 rounded-full border border-gray-700 text-gray-400" data-filter="streetwear">Streetwear</button>
+    <button class="filter-pill text-xs px-4 py-1.5 rounded-full border border-gray-700 text-gray-400" data-filter="afrocentric">Afrocentric</button>
+    <button class="filter-pill text-xs px-4 py-1.5 rounded-full border border-gray-700 text-gray-400" data-filter="luxury">Luxury</button>
+    <button class="filter-pill text-xs px-4 py-1.5 rounded-full border border-gray-700 text-gray-400" data-filter="minimal">Minimal</button>
+    <button class="filter-pill text-xs px-4 py-1.5 rounded-full border border-gray-700 text-gray-400" data-filter="edgy">Edgy</button>
+    <button class="filter-pill text-xs px-4 py-1.5 rounded-full border border-gray-700 text-gray-400" data-filter="futuristic">Futuristic</button>
+  </div>
+
+  <p class="text-xs mb-4" style="color:#444" id="count-label">Showing all 77 concepts</p>
+
+  <!-- GRID -->
+  <div class="grid grid-cols-resp gap-4" id="grid"></div>
+
+  <div id="no-results" class="hidden text-center py-20">
+    <p class="text-gray-600 text-sm">No concepts match your filters. Try adjusting your search.</p>
+  </div>
+
+</main>
+</div>
+
+<script>
+const concepts = [
+  // ─────────────────────────────────────────────
+  // ORIGINAL 40 CONCEPTS
+  // ─────────────────────────────────────────────
+  { id:1, title:"Concrete jungle king", aesthetic:"streetwear", series:"original",
+    vibe:"Gritty urban energy meets high fashion. Model owns the block.",
+    concept:"Shoot in an underpass or brutalist car park at golden hour. Model wears oversized technical outerwear, layered chains, and fresh kicks. Poses range from crouching graffiti-wall shots to standing tall against raw concrete pillars. The rawness of the environment is the backdrop — nothing is cleaned up or prettified.",
+    props:["Spray paint cans (unused, for visual)","Retro boombox","Chain jewelry (layered)","Snapback cap","Cargo pants with buckle straps","Oversized hooded puffer","Fresh white sneakers","Optional: shopping trolley as prop"],
+    lighting:"Golden hour backlight + optional LED panel for fill. Let shadows go deep and dramatic. Do not fight the harsh environment — embrace it.",
+    camera:"Wide angle for environment shots. 85mm for tight portraits. Shoot from low to the ground for commanding power stances.",
+    editing:"High contrast, desaturated midtones with pops of clothing colour. Add grain texture overlay. Push vignette.",
+    platforms:["Instagram","TikTok","Pinterest"],
+    tip:"Scout the location at dusk. Wet the concrete before shooting — it reflects golden light beautifully and doubles the atmosphere." },
+
+  { id:2, title:"Royalty of the motherland", aesthetic:"afrocentric", series:"original",
+    vibe:"Pan-African pride meets editorial power. Regal, commanding, ancestral.",
+    concept:"Model draped in kente cloth or ankara print against a warm earthy backdrop — ochre walls, terracotta pots, dried botanicals. A crown or elaborate headwrap is the hero piece. Shoot both meditative resting poses and powerful commanding stances. The goal is to radiate legacy.",
+    props:["Kente or ankara fabric (draped or tailored)","Layered beaded necklaces","Wrist cuffs and bangles","Gold crown or elaborate headwrap","Terracotta pots","Dried flowers or palm fronds","Woven baskets","Warm-toned rugs or mats"],
+    lighting:"Warm tungsten or golden-hour window light. No harsh whites — everything amber and honey. Reflector on the shadow side.",
+    camera:"Medium format or 85mm portrait lens. Shoot square crop for Pinterest, vertical for Instagram.",
+    editing:"Warm grade, lifted shadows, rich skin tones. Subtle film grain. Deep blacks in clothing and background.",
+    platforms:["Instagram","Pinterest","Website"],
+    tip:"Research the cultural significance of the specific kente or ankara pattern used and caption with that story — the community engagement will be massive." },
+
+  { id:3, title:"Zero gravity void", aesthetic:"futuristic", series:"original",
+    vibe:"Model exists in a dimension beyond ours. Alien. Weightless. Otherworldly.",
+    concept:"All-white or all-black seamless studio. Model in monochrome bodysuit or structural couture. Poses mimic floating — arms outstretched, fabric mid-flow, hair in motion. Shoot with an industrial fan for fabric movement. The absence of any environmental context makes the model feel suspended in space.",
+    props:["Seamless white or black backdrop","Industrial floor fan","Monochrome fitted bodysuit","Architectural sculptural garment","Reflective chrome accessories","Clear acrylic platform blocks","Fishing line for prop suspension"],
+    lighting:"Hard rim lighting from two sides with no fill — creates floating silhouette effect. Or single overhead large softbox for moonlit feel.",
+    camera:"Shoot at 1/1000s shutter speed to freeze fabric mid-motion. Use burst mode during fan gusts.",
+    editing:"Push to near-monochrome. Extreme clarity and crushed blacks. Add chromatic aberration at frame edges.",
+    platforms:["Instagram","TikTok","Website"],
+    tip:"Attach thin fishing line to accessories and fabric edges to create genuine floating illusions in still shots. Remove in post." },
+
+  { id:4, title:"Mirror world", aesthetic:"minimal", series:"original",
+    vibe:"Clean, conceptual, infinitely shareable. Perfect symmetry between self and reflection.",
+    concept:"Use a large mirror on the floor or wall. Model interacts with their reflection — touching, back-to-back, whispering into it. Shoot from directly above for the floor mirror version. Strong geometric framing. The reflection becomes a second character in the frame.",
+    props:["Large full-length mirror (freestanding or portable)","Monochrome minimalist outfit","Clean neutral floor space","Optional: smaller hand mirror for close-up detail shots"],
+    lighting:"Soft window light from one side. Large softbox at 45 degrees. Avoid shooting flash into the mirror — it washes everything out.",
+    camera:"Top-down from ladder or raised tripod for floor mirror. Eye level for wall mirror. Include both the model and full reflection in frame.",
+    editing:"Muted, clean palette. Slight overexposure. Thin white border preset for Pinterest.",
+    platforms:["Instagram","Pinterest","Website"],
+    tip:"The overhead floor mirror shot is one of the most saved image formats on Pinterest. Ensure the composition is perfectly symmetrical." },
+
+  { id:5, title:"Smoke and chrome", aesthetic:"edgy", series:"original",
+    vibe:"Dark, mysterious, industrial. Fashion editorial crossed with a dystopian film still.",
+    concept:"Warehouse or industrial space with exposed pipes and metal surfaces. Model in leather or vinyl outfit. Coloured smoke grenades (red or orange) for dense atmosphere. Chrome and silver accessories catch the harsh directional light through the haze.",
+    props:["Coloured smoke grenades (red/orange)","Leather jacket or vinyl trench coat","Chrome and silver jewellery","Industrial backdrop — pipes, mesh, metal grating","Tactical boots","Optional: gas mask or respirator for avant-garde edge"],
+    lighting:"Single hard sidelight to cut through smoke. Add coloured gel for dramatic atmosphere — red gel turns smoke into something cinematic.",
+    camera:"Shoot wide for full smoke atmosphere, then move close when smoke density peaks. Capture both.",
+    editing:"Heavy contrast, desaturate everything except the smoke colour. Deep vignette. Gritty texture overlay.",
+    platforms:["Instagram","TikTok","Website"],
+    tip:"Use smoke grenades in well-ventilated spaces only. Have an industrial fan on hand to control smoke direction and density." },
+
+  { id:6, title:"24 karat everything", aesthetic:"luxury", series:"original",
+    vibe:"Maximum opulence. Every surface drips gold. Nothing is subtle here.",
+    concept:"Gold satin sheets, gold foil balloons, gilded picture frames, candlesticks everywhere. Model in a gold or champagne-toned outfit, reclining on a velvet chaise longue. Layers of texture — satin, velvet, metallic — create a tactile richness that reads even through a screen.",
+    props:["Gold satin bedsheets or fabric","Velvet chaise longue (rental)","Gold foil balloons spelling brand initials or numbers","Gilded picture frames","Pillar candles on ornate candlesticks","Champagne flutes","Fine jewellery layered heavily"],
+    lighting:"Candlelight plus warm tungsten LED panels. No cool-toned light — pure gold and amber throughout. Golden reflector to bounce warmth onto face.",
+    camera:"Portrait lens at f/2 for shallow depth. Focus on face then shift to hands and jewellery for detail shots.",
+    editing:"Rich warm grade. Deep crushed blacks. Luminous skin retouching. Lift the gold tones in the highlights.",
+    platforms:["Instagram","Pinterest","Website"],
+    tip:"Rent the velvet chaise — it transforms the entire concept. Prop rental companies and some furniture hire services have them. The prop cost is worth it." },
+
+  { id:7, title:"Neon city nights", aesthetic:"streetwear", series:"original",
+    vibe:"2AM energy. Neon reflections on wet streets. Attitude you can feel through a screen.",
+    concept:"Shoot at night on a commercial strip with neon shop signage. Model in monochrome or all-black outfit so the neon colour spills across them exclusively. Wet the pavement before every few shots so neon reflects beneath their feet. Every puddle becomes a mirror.",
+    props:["Garden hose or water bottles to wet pavement","Monochrome or all-black outfit","Bold statement accessory — chain, bucket hat, oversized shades","Optional: portable LED neon tube as handheld prop"],
+    lighting:"Available neon signage as primary light. Add portable LED panel with colour gel (red, blue, or purple) from the side for fill.",
+    camera:"Shoot at f/1.8 for dreamy neon bokeh in the background. Push ISO — grain belongs here.",
+    editing:"Boost colours aggressively. Add cyan-teal shadows and warm magenta highlights. Heavy grain. Slight lens vignette.",
+    platforms:["Instagram","TikTok","Pinterest"],
+    tip:"Scout the location in daylight, return at 10-11PM. If it rains naturally, cancel sleep and go immediately — the real rain makes this extraordinary." },
+
+  { id:8, title:"Desert queen", aesthetic:"afrocentric", series:"original",
+    vibe:"Ancient and commanding. A ruler returning from a distant land. Earth as throne.",
+    concept:"Red earth or dusty desert location. Long flowing robes in earthy tones — rust, ochre, cream. Model stands tall with fabric billowing in the wind, or seated on a rock formation as a natural throne. The vastness of the environment makes them appear both small and immense simultaneously.",
+    props:["Long flowing robes in rust/ochre/cream tones","Head covering or layered veil","Carved wooden staff or walking stick","Layered beaded necklaces and cuffs","Leather sandals","Optional: horse or camel if the location allows"],
+    lighting:"Harsh midday desert light creates beautiful rim lighting on fabric edges — do not avoid it. Or shoot at magic hour for golden warmth.",
+    camera:"Shoot wide to capture the scale of the environment. Pull in with 85mm for fabric and jewellery detail. Use both in the series.",
+    editing:"Push the warm earth tones hard. Slight matte fade. High clarity on skin texture and fabric weave.",
+    platforms:["Instagram","Pinterest","Website"],
+    tip:"Red laterite earth areas found across Ghana and West Africa are extraordinary backdrops and far more accessible than you might expect." },
+
+  { id:9, title:"Sculptural white", aesthetic:"minimal", series:"original",
+    vibe:"The model becomes architecture. Every pose is a sculpture. Form over fashion.",
+    concept:"All-white studio with white outfit. Only shadow and body form distinguish anything. Shoot geometric, angular, abstract poses — the model is not being photographed, they are being sculpted. Remove all personal expression from the face; the body is the art.",
+    props:["White seamless backdrop (12ft wide)","White fitted bodysuit or wide-leg trousers","White wrap or draped fabric","White painted acrylic blocks or platforms"],
+    lighting:"Single overhead hard light, or hard directional light from one side to sculpt the form. Shadow is the only tool you have — use it intentionally.",
+    camera:"Shoot square format. 50mm for minimal distortion. Focus on the overall silhouette, not the face.",
+    editing:"Near-overexposed whites everywhere except the shadows. Pure neutral — no warm or cool cast. Crop ruthlessly for geometric composition.",
+    platforms:["Instagram","Pinterest","Website"],
+    tip:"This concept rewards slow, intentional posing. Take 2-3 minutes between each shot. Think like a sculptor, not a photographer." },
+
+  { id:10, title:"Glitch in the matrix", aesthetic:"futuristic", series:"original",
+    vibe:"Reality is breaking. The model is a being from another simulation leaking through.",
+    concept:"Shoot a clean studio portrait, then build glitch compositions in post. In-camera: use a prism or crystal glass to refract light across the model's face. Model wears techwear or iridescent fabric. The visual language of digital corruption applied to fashion.",
+    props:["Optical prism or crystal glass (handheld during shoot)","Iridescent or holographic outfit","LED glasses or futuristic eyewear","Techwear vest or modular jacket","Black gloves","Optional: tablet showing code or data UI for BTS content"],
+    lighting:"Hard point source to maximise prism refraction effects. Or RGB LED panel for split-colour atmosphere.",
+    camera:"Manual focus for intentional prism blur effects. Shoot RAW. Multiple exposures of the same pose for compositing.",
+    editing:"Layer duplicate frames offset laterally. RGB channel split (red left, blue right). Add horizontal scan lines. Reduce sharpness in portions of the frame.",
+    platforms:["Instagram","TikTok","Website"],
+    tip:"A glass prism from a science or art supply shop creates extraordinary in-camera light effects for very little cost. Buy several sizes." },
+
+  { id:11, title:"Black velvet throne", aesthetic:"luxury", series:"original",
+    vibe:"Dark luxury. Power without performance. The energy of someone who owns every room they enter.",
+    concept:"All-black environment with a black velvet high-back throne chair as the centrepiece. Model in tailored black with one standout accessory — gold chain, diamond ring, architectural jewellery. Very minimal light — only the eyes and jewellery catch it. Silence is the mood.",
+    props:["Black velvet throne or high-back armchair (rental)","Tailored black suit or column gown","Statement gold or diamond jewellery — rings on multiple fingers","Black candlesticks with lit candles","Black draping fabric for background treatment","Optional: crown or headpiece"],
+    lighting:"Single candle or single narrow LED panel from one side only. Extreme chiaroscuro — light one half of face only. The shadow side disappears.",
+    camera:"Portrait lens wide open at f/1.4. Let the darkness consume the edges of the frame.",
+    editing:"Pull blacks to absolute zero. Add a very subtle warm glow on the lit eye and jewellery highlights only. No lifting shadows — they stay black.",
+    platforms:["Instagram","Pinterest","Website"],
+    tip:"Shoot the candle glow moments separately at different exposures and composite in post for maximum control over where light falls." },
+
+  { id:12, title:"Bloom overdrive", aesthetic:"afrocentric", series:"original",
+    vibe:"Life force personified. Nature and beauty. Feminine power in full bloom with deep roots.",
+    concept:"Model surrounded by or partially submerged in tropical flowers — birds of paradise, proteas, anthuriums, heliconia. Afrocentric styling — bold ankara wrap dress or lace top, natural hair elaborate and adorned with real flowers woven throughout.",
+    props:["Tropical flowers in abundance (buy wholesale from florists)","Printed ankara wrap dress or two-piece set","Flowers for hair — secured with pins","Woven mat or blanket to sit on","Tropical fruit: mangoes, pineapples, soursop for still-life B-roll shots"],
+    lighting:"Soft diffused outdoor daylight or large studio softbox. Keep it bright and alive — this is not moody, it is luminous.",
+    camera:"Shoot wide to show the complete floral environment. Pull tight for detail shots of flowers in hair and fabric patterns.",
+    editing:"Saturated and warm. Rich greens and pinks and oranges. Luminous skin tones — lifted, vibrant.",
+    platforms:["Instagram","TikTok","Pinterest"],
+    tip:"Purchase flowers from a wholesale market the morning of the shoot. Budget for triple the amount you think you need — abundance is the concept." },
+
+  { id:13, title:"Monolith", aesthetic:"edgy", series:"original",
+    vibe:"Imposing. Singular. The model as a monument. Presence without movement.",
+    concept:"Model stands against or on top of a brutalist concrete structure or bold single-colour wall. Harsh overhead hard light creates strong downward shadows across the face. Completely still poses — no movement, no gesture — only raw presence. The viewer is meant to feel slightly uncomfortable.",
+    props:["Architectural brutalist location","Structured minimal outfit with clean lines — no print, no pattern","Single bold accessory — oversized chain or architectural ring"],
+    lighting:"Midday overhead sunlight — the hardest, harshest light of the day used intentionally. Or replicate with a hard studio strobe aimed from directly above.",
+    camera:"Shoot from below looking up — this angle exaggerates scale and power. Wide angle lens increases the effect.",
+    editing:"Black and white with extreme contrast pushing whites to blow and blacks to crush. Or single colour duotone — deep indigo or steel blue.",
+    platforms:["Instagram","Pinterest","Website"],
+    tip:"The top floor of an open car park gives you a brutalist concrete environment with an open sky above — and no trespassing issues." },
+
+  { id:14, title:"Smoke ritual", aesthetic:"afrocentric", series:"original",
+    vibe:"Mystical, ancestral, sacred energy. A portal between the visible and invisible worlds.",
+    concept:"Multiple incense sticks burning, candlelight filling the space with warmth. Model in ceremonial or spiritual-inspired styling — cowrie shells, white linen wrapping, braids adorned with gold beads and wire. Slow ritual poses — palms raised, eyes closed, mid-mediation. The smoke moves through the frame as a character.",
+    props:["Multiple incense sticks and ornate holders","Cowrie shell necklace and earrings","White linen wrap garment","Multiple pillar candles","Clay bowls with water and floating flowers","Beaded bracelets and anklets","Waist beads (visible)","Brass or bronze ornamental bowls"],
+    lighting:"Only candlelight where possible for the strongest atmosphere. Or warm low-wattage LED mimicking firelight — nothing cold.",
+    camera:"Long exposure (0.5-1s) to create light trails from moving incense smoke. Also shoot at standard speed to freeze smoke puffs.",
+    editing:"Warm amber grade throughout. Reduce contrast in midtones for a soft haze. Add a subtle light leak on one edge.",
+    platforms:["Instagram","Pinterest","Website"],
+    tip:"Shoot at night with only candles. Embrace the digital noise at high ISO — it reads as texture and atmosphere, not technical failure." },
+
+  { id:15, title:"Grid operator", aesthetic:"futuristic", series:"original",
+    vibe:"Cyber-military. Control. Data and dominance. Someone who runs the invisible infrastructure.",
+    concept:"Model in techwear — cargo-strap trousers, modular chest rig, hooded technical jacket. Location: decommissioned server room, data centre aesthetic, or a grid-lined tiled floor. They hold a tablet showing technical UI. Cold, precise, purposeful. Nothing is accidental.",
+    props:["Techwear cargo trousers with strap details","Modular chest rig or tactical vest","Technical hooded jacket","Half-face respirator or surgical mask","Tablet or phone with technical UI displayed","Earpiece","Black tactical boots","Optional: cable harness"],
+    lighting:"Cool white or cyan LED panels. Hard directional light only — no fill, no softening. Shadows are tools, not accidents.",
+    camera:"Low angle for authority. Tight close-ups on masked face and gloved hands for tension. Mix both.",
+    editing:"Cyan-teal grade with crushed blacks. Add a fine noise texture. Optional: overlay subtle HUD text elements.",
+    platforms:["Instagram","TikTok","Website"],
+    tip:"Tech-aesthetic locations can be arranged through location scout agencies or IT infrastructure companies — offer to share the content." },
+
+  { id:16, title:"Blood orange hour", aesthetic:"minimal", series:"original",
+    vibe:"Perfect light. Nothing else needed. Nature doing the work of a thousand props.",
+    concept:"The 15 minutes of blood-orange light before sunset. Model in a simple silhouette-friendly outfit — nothing that competes with the light. Location: rooftop, hillside, open field, or beach. Shoot into the light for silhouettes, backlit portraits, and rim-lit skin glow that no studio can replicate.",
+    props:["Simple solid-colour outfit — white, cream, or black, nothing printed","Rooftop or open horizon location","Sheer lightweight fabric to billow in the wind","Optional: simple stool or rock to sit on"],
+    lighting:"Pure natural golden hour. Bring a reflector for fill if needed. No artificial light — that is the entire point.",
+    camera:"Shoot directly into the sun at f/11 for a starburst effect. Open to f/2 for skin glow portraits. Use both.",
+    editing:"Minimal processing. A small warm push and shadow lift is all this needs. Let the natural light carry the image.",
+    platforms:["Instagram","Pinterest","TikTok"],
+    tip:"Be completely set up and ready 45 minutes before sunset. The window is 10-15 minutes maximum. One technical issue and you miss it." },
+
+  { id:17, title:"Dipped in chrome", aesthetic:"luxury", series:"original",
+    vibe:"Futuristic luxury meets high couture. Cold, stunning, and completely untouchable.",
+    concept:"Chrome and silver environment — metallic fabric backdrop, chrome furniture, mirror tiles laid on the floor. Model in a silver chrome liquid-look outfit or full metallic ensemble. Every surface reflects the model back. The space becomes infinite.",
+    props:["Metallic silver/chrome fabric backdrop","Mirror tiles for floor coverage","Chrome furniture — chair and small side table (rental)","Chrome or silver outfit in liquid-look material","Chrome or silver accessories throughout","Optional: cosmetic-grade chrome or silver body paint on exposed skin"],
+    lighting:"Multiple light sources from different angles to maximise chrome surface reflection. Ringlight for face. Hard side panels for body.",
+    camera:"Play aggressively with angles — reflections from the mirror-tiled floor create infinite repetition effects. Shoot from above.",
+    editing:"Desaturate everything slightly then amplify the chrome highlights. Push towards a cold steel-blue grade.",
+    platforms:["Instagram","Pinterest","Website"],
+    tip:"Cosmetic-grade silver body paint on exposed skin transforms any partially-covered look. Use only cosmetic or body-safe products — test 24 hours in advance." },
+
+  { id:18, title:"Street prophet", aesthetic:"streetwear", series:"original",
+    vibe:"Wisdom meets the block. The model is the message — intellect dressed in the culture.",
+    concept:"Street corner or neighbourhood setting — somewhere real, not curated. Model in layered streetwear unexpectedly reads a book or writes in a journal. The juxtaposition of street culture and intellectual pursuit is the entire concept. Shoot both candid documentary frames and intentional editorial poses.",
+    props:["Layered streetwear — hoodie, open button-up over, cargo trousers","Hardcover books or well-worn journal","Pen or pencil held thoughtfully","Smartphone in pocket (visible)","Bucket hat or head covering","Coffee or tea cup for natural hand placement"],
+    lighting:"Available daylight — overcast is preferred for even, flattering light on all surfaces. Avoid harsh midday sun.",
+    camera:"Mix candid long-lens shots (200mm from a distance they don't notice) with posed 50mm portraits. Black and white versions of both.",
+    editing:"Film simulation — Kodak Portra warm tones for colour version. High-contrast Ilford for black and white.",
+    platforms:["Instagram","TikTok","Pinterest"],
+    tip:"Shoot some frames without the model knowing you've pressed the shutter. The natural reading and writing moments are the most powerful images in the series." },
+
+  { id:19, title:"Red ceremony", aesthetic:"edgy", series:"original",
+    vibe:"Power, danger, ritual. Every frame feels like a film still from something you shouldn't be watching.",
+    concept:"All-red environment built from: red draped fabric covering walls and floor, red roses in large arrangements, red and black candles. Model in red outfit or monochrome crimson look. Like a secret society ceremony. Intentional, heavy, charged.",
+    props:["Red satin or velvet fabric to cover walls and floor","Red roses in large quantities","Deep crimson or red outfit","Black and red pillar candles","Red lipstick on model","Gold or brass jewellery for contrast against the red","Optional: ornate masks"],
+    lighting:"Red gel on one light source. Candlelight as secondary fill. Overall very dark — the light should feel like it is barely holding back the dark.",
+    camera:"Medium shots and tight close-ups. Shoot the hands with rings and candles separately as standalone detail images.",
+    editing:"Deepen the reds. Crush blacks absolutely. Add slight film burn and light leaks at the frame edges.",
+    platforms:["Instagram","Pinterest","Website"],
+    tip:"Red fabric in photography requires careful white balance — set to tungsten or the reds become orange. Always shoot RAW and correct in post." },
+
+  { id:20, title:"Future ancestor", aesthetic:"afrocentric", series:"original",
+    vibe:"Ancient meets tomorrow. The past and future coexisting in one being. Legacy as innovation.",
+    concept:"Fuse traditional African elements with futuristic styling — kente fabric cut into a structured architectural coat, layered beaded accessories alongside chrome geometric jewellery, natural hair styled with metallic adornments. This is not costume — it is cultural evolution. Two worlds perfectly balanced.",
+    props:["Traditional fabric reimagined in a contemporary tailored silhouette","Chrome and beaded jewellery worn together","Metallic face gems or gold body paint on cheekbones","Mix of traditional shoes and contemporary silhouette footwear","Hand-painted calabash as a prop or vessel","Dual-toned accessories mixing natural and synthetic materials"],
+    lighting:"Split lighting to reinforce the dual concept: one side warm traditional candlelight, the other side cold blue LED. The model stands in both worlds.",
+    camera:"Diptych shoot — same model, two opposing setups, side by side in post. Or shoot both lighting conditions on the same model in one frame.",
+    editing:"Split toning — warm amber in shadows, cool steel in highlights. Or reversed for maximum drama.",
+    platforms:["Instagram","Pinterest","Website"],
+    tip:"Collaborate with an African fashion designer for the garment fusion — their cultural knowledge makes the concept richer and the content more authentic to caption." },
+
+  { id:21, title:"Urban monk", aesthetic:"streetwear", series:"original",
+    vibe:"Still, grounded, spiritual — but fully present in the city. The peace that exists inside the chaos.",
+    concept:"Model meditates or sits in perfect stillness in the middle of urban chaos — busy intersection, train station platform, crowded market. They are completely unbothered. Long-exposure photography blurs the movement of everyone around them while they remain razor-sharp.",
+    props:["Clean minimal outfit — monochrome only","Meditation cushion or folded blanket","Mala prayer beads","Single burning incense stick (handheld)","Clean white or neutral shoes"],
+    lighting:"Available urban light. For long-exposure shots, shoot at dusk when ambient light is balanced with artificial city light.",
+    camera:"Tripod required. Long exposure of 2-5 seconds with the model holding completely still. The crowd blurs into a ghostly motion while the model is sharp.",
+    editing:"Muted and cool. Let the contrast between the sharp still model and blurred moving crowd carry the entire concept.",
+    platforms:["Instagram","Pinterest","Website"],
+    tip:"Busy commercial areas on weekend mornings (8-10AM) have enough foot traffic for the blur effect while still being manageable to shoot in without conflict." },
+
+  { id:22, title:"Latex dreams", aesthetic:"edgy", series:"original",
+    vibe:"Unapologetic. Extreme texture and surface. High impact, zero compromise.",
+    concept:"High-gloss latex or patent leather material as the entire costume. Studio shoot against a stark white or black background. Every composition is purely about the material's light response and movement. The model's role is to move the material — pose second, material performance first.",
+    props:["High-gloss latex or patent leather full outfit","Seamless white or black studio backdrop","Latex or patent gloves to match","Patent leather knee or thigh boots","Silicone polish spray to maintain gloss throughout shoot"],
+    lighting:"Single large octabox for a broad gradual reflection across the material surface. Or a ringlight for maximum face-centred highlight.",
+    camera:"Shoot from multiple angles to catch how the material responds differently to each. Include detail shots of folds and creases where light wraps.",
+    editing:"Boost material highlights significantly. Skin should appear natural and luminous. Background absolute — no grey or texture.",
+    platforms:["Instagram","Website","Pinterest"],
+    tip:"Latex must be polished with silicone spray every 30 minutes during the shoot. Bring a dedicated assistant for this — the model cannot apply it themselves in wardrobe." },
+
+  { id:23, title:"Garden of gods", aesthetic:"afrocentric", series:"original",
+    vibe:"Lush, unbounded abundance. Deity energy. The convergence of nature and divinity.",
+    concept:"Completely surrounded by tropical plants, large leaves, vines, and flowers. Model draped in flowing printed fabric, adorned by nature — fresh flowers pinned into elaborate natural hair, a vine gracefully wrapped around one arm. The studio becomes a rainforest.",
+    props:["Large tropical plant rentals — monstera deliciosa, bird of paradise, philodendron","Flowing ankara or printed fabric garment","Fresh flowers for hair styling","Woven rattan accessories","Banana leaves for additional background treatment","Natural grass mat or woven floor covering"],
+    lighting:"Dappled light simulating filtered sunshine through a canopy. Or large LED panel with a green gel for jungle-atmosphere colour cast on the background only.",
+    camera:"Shoot through foreground leaves to create layered depth. Wide for the full garden environment, tight for beauty shots of flowers in hair.",
+    editing:"Lush, saturated greens and warm amber skin tones. Soft dreamlike grade — slightly hazy. Rich shadows in the plant foliage.",
+    platforms:["Instagram","Pinterest","TikTok"],
+    tip:"Tropical plant rental companies exist in most major cities and are far more affordable than buying. Negotiate a half-day rental with transport included." },
+
+  { id:24, title:"Architecture of self", aesthetic:"minimal", series:"original",
+    vibe:"The body as architecture. Negative space as design language. Frame within frame.",
+    concept:"Model placed within or against strong geometric architectural elements — classical arches, columns, geometric grid windows, curved staircase banisters. The outfit is completely quiet — solid, structured, single colour. The architecture is the art direction; the model is the punctuation mark.",
+    props:["Architectural location — arched doorway, colonnade, geometric staircase, or modernist building","Minimalist solid-colour tailored outfit — no pattern, no print","No excess accessories — perhaps one clean metal watch or simple earring"],
+    lighting:"Natural architectural light — shafts of directional sun through windows, dappled shadows from arches. No artificial augmentation.",
+    camera:"Always include the full architectural frame in shot. The model occupies one third of the frame; environment is two thirds. Correct verticals in post.",
+    editing:"Clean, architectural photography grade. Cool neutral or slightly warm depending on stone colour. High micro-contrast.",
+    platforms:["Instagram","Pinterest","Website"],
+    tip:"Research modernist, brutalist, and colonial architecture in your city. Accra, Lagos, Nairobi, and Cape Town all contain extraordinary buildings worth scouting." },
+
+  { id:25, title:"After hours VIP", aesthetic:"luxury", series:"original",
+    vibe:"The party no one else is invited to. Exclusive, intentional, quietly legendary.",
+    concept:"Dimly lit luxury interior — velvet banquette seating, low-glow table lamps, cut crystal glasses, candlelit ambiance. Model dressed for a private members dinner — impeccably tailored or elegantly draped. Everything about the frame says 'you have never been invited here before'.",
+    props:["Velvet banquette seating or private members booth (location hire)","Cut crystal glasses — empty or filled with sparkling water","Tall candlestick holder with lit taper candle","Silk or linen pocket square arranged deliberately","Statement timepiece visible on wrist","Tailored double-breasted suit or columnar evening gown"],
+    lighting:"Practical ambient lighting only — candles and warm table lamps. Absolutely no flash or artificial supplement. This is an exercise in using only available luxury light.",
+    camera:"Available light, push ISO 3200-6400. Shoot at f/1.4-f/2 for soft, creamy bokeh in the background. Let the grain be part of the texture.",
+    editing:"Warm candlelit grade, deep rich shadows, lifted mid-tones only. Cinematic filmic grain added deliberately.",
+    platforms:["Instagram","Pinterest","Website"],
+    tip:"Partner with a luxury hotel private dining room or members club for the location — offer them the content rights to the shots in their space in exchange for access." },
+
+  { id:26, title:"Quantum being", aesthetic:"futuristic", series:"original",
+    vibe:"Consciousness expanding beyond a single state. Existing simultaneously in multiple realities.",
+    concept:"Double or multiple exposure shoot — model appears two or three times in the same frame, one version sharp and one ghost-like and semi-transparent. Iridescent or translucent fabric responds to the concept. Abstract surreal posing — hands reaching outward, form appearing to dissolve at the edges.",
+    props:["Iridescent or translucent organza outfit","Optical prism or glass for in-camera refraction","LED light strips for light painting long-exposure frames","Plain neutral backdrop for compositing layers","Optional: mirror to create genuine reflected double"],
+    lighting:"Hard backlight for the silhouette/ghost layer. Soft front light for the detailed sharp layer. Shoot each separately if compositing.",
+    camera:"Multiple exposure mode in-camera for the most organic results. Or shoot clean separate layers for full compositing control.",
+    editing:"Layer blend modes — screen or lighten for the ghost layer. RGB channel split. Subtle haze. Soft glow on edges.",
+    platforms:["Instagram","TikTok","Website"],
+    tip:"Multiple exposure mode is available on most modern mirrorless cameras (Sony, Fuji, Nikon). The unpredictable results of in-camera layering are often more beautiful than compositing." },
+
+  { id:27, title:"The bloc report", aesthetic:"streetwear", series:"original",
+    vibe:"Documentary realism — but make it fashion. Community as the highest form of editorial.",
+    concept:"Shoot a narrative mini-series across 3-5 real community locations — model buying from a street vendor, sitting with elders, playing football, eating local food. Fashion is layered and authentic streetwear. This is not fabricated — this is real life, just photographed with intent.",
+    props:["Layered streetwear — t-shirt, open button-up over, cargo trousers or joggers","Real community locations — market stall, neighbourhood court, local chop bar","Local food or drinks as natural props","Ball, bicycle, or other community objects that belong naturally"],
+    lighting:"Available daylight only throughout — overcast sky preferred for consistency across multiple locations.",
+    camera:"Candid reportage with a long lens (200mm from distance) mixed with intimate 35mm wide-angle portraits. Move through the story.",
+    editing:"Film simulation consistent across all frames in the series — Fuji Provia tones or Kodak Portra warm look. Cohesion matters.",
+    platforms:["Instagram","TikTok","Pinterest"],
+    tip:"Plan a route through one neighbourhood and treat it like a fashion editorial. Brief the model to interact genuinely with each environment — authenticity cannot be faked." },
+
+  { id:28, title:"Crystalline", aesthetic:"luxury", series:"original",
+    vibe:"Fragile and powerful simultaneously. Rare, untouchable, and refracting light into infinite colour.",
+    concept:"Crystal ornaments, glass sculptures, hanging chandelier drops, and prism sun catchers fill the frame. Model among them in pale icy tones — white, blush, ice blue. Positioned to catch sunlight through crystal, natural rainbow light scatters across their skin and clothing.",
+    props:["Crystal ornaments and hanging prisms in quantity","Glass sculptures or tall glass vases","Chandelier drops or crystal garland strands","Ice-toned outfit — white, blush, or pale blue","Large clear crystal sun catchers","White faux fur or duchess satin surface for the model to rest on"],
+    lighting:"A single spot of directional sunlight through hanging crystals creates rainbow scatter across everything. This light IS the entire concept — position around it.",
+    camera:"Shoot tight on areas where rainbow light falls across skin and fabric. Use a macro lens for extreme crystal detail shots.",
+    editing:"Clean, cool-to-neutral grade. Amplify the rainbow hues in post. High clarity on crystal surfaces.",
+    platforms:["Instagram","Pinterest","Website"],
+    tip:"Large crystal sun catchers cost very little from home goods stores and create the rainbow scatter effect immediately. Hang them in any window with sunlight." },
+
+  { id:29, title:"Invisible city", aesthetic:"minimal", series:"original",
+    vibe:"Solitude in scale. A single presence contemplating an infinite world.",
+    concept:"Shoot exclusively from behind the model. They face a vast city skyline, an open horizon, an enormous wall, or an empty field. We never see their face. The back of their head, their shoulders, the set of their posture — that is the entire portrait. The world opens up before them and we feel it through them.",
+    props:["Location with a powerful background — city skyline, rooftop, hillside, coastline","Outfit with visual interest from behind — interesting back detail, hood up, flowing fabric","Optional: open umbrella facing backward, instrument case, or symbolic back-facing object"],
+    lighting:"Front ambient light illuminates the background scene. The model is slightly backlit — near-silhouette or rim-lit only. Do not front-light the back of their head.",
+    camera:"Wide lens — the environment must be truly vast. The model occupies the lower third of frame. The world is two thirds.",
+    editing:"Moody and wistful — either cool desaturated or golden warm depending on the time of day shot. Long tonal range.",
+    platforms:["Instagram","Pinterest","Website"],
+    tip:"This framing psychologically invites the audience to project themselves into the image — it is one of the most universally engaging photographic compositions for social media." },
+
+  { id:30, title:"Afrofuturist oracle", aesthetic:"futuristic", series:"original",
+    vibe:"Ancient African symbolism collides with galaxy energy. The prophet of a cosmos we have not yet mapped.",
+    concept:"Elaborate custom headpiece combining traditional African materials — cowrie shells, brass, beads — with contemporary structural elements — acrylic rods, geometric metallic forms. Galaxy or deep starfield background, printed or projected. Metallic bodysuit with African print woven into the fabric design. The model is not human in this frame — they are cosmological.",
+    props:["Custom elaborate headpiece: cowrie + brass + acrylic + geometric metal","Galaxy starfield backdrop — printed vinyl or projected","Metallic bodysuit with African print elements woven in","Body gems and metallic gold face paint on cheekbones and temples","Waist-length beaded statement necklace","Carved staff with metallic cap piece"],
+    lighting:"Backlit with deep blue and purple gels for the cosmic atmosphere. Face lit from below with warm amber — the oracle receives light from the earth and the cosmos simultaneously.",
+    camera:"Hero shots from below looking up — mythology and scale. Then pull tight for beauty shots of the headpiece detail.",
+    editing:"Composite starfield into background seamlessly. Deep indigo and gold grade throughout. Lift shadows only enough to see detail in the darkest areas.",
+    platforms:["Instagram","Pinterest","Website"],
+    tip:"Commission a milliner or theatrical props artist to create the headpiece for this concept specifically. This hero image, executed fully, is worth every investment." },
+
+  { id:31, title:"Carbon print", aesthetic:"edgy", series:"original",
+    vibe:"All black. Zero compromise. Maximum authority without speaking a single word.",
+    concept:"All-black everything — outfit, background, furniture, props, environment. The only separation between any element is texture and the interaction of light with different material finishes. Matte next to gloss, velvet next to leather, structured next to draped. The model emerges from and dissolves back into the darkness.",
+    props:["All-black outfit combining matte, gloss, leather, and velvet textures","Black seamless backdrop","Black high-back chair or furniture piece","Black chain and ring accessories","Black pillar candles","Optional: black theatrical draping fabric"],
+    lighting:"Single hard light from one side. Nothing fills the shadow side — it stays absolute black. The model lives in the light-dark divide.",
+    camera:"Expose for the lit half of the face only. The shadow side disappears completely. This is intentional and essential.",
+    editing:"Lift only the lit areas slightly. Blacks stay at absolute zero. This is a study in light and texture, not exposure.",
+    platforms:["Instagram","Pinterest","Website"],
+    tip:"The editorial value is entirely in texture contrast — the stylist must source genuinely different fabric finishes: matte jersey, high-gloss latex, brushed velvet, polished patent." },
+
+  { id:32, title:"Market sovereign", aesthetic:"afrocentric", series:"original",
+    vibe:"The everyday as the extraordinary. A street market as a palace. Vibrancy as power.",
+    concept:"A real, working street market — produce sellers, fabric stalls, spice merchants, everything. Model in striking traditional or contemporary African fashion moves through the market with complete regal composure. The chaos of colour and commerce behind a model of absolute poise and intention.",
+    props:["Bold ankara or kente outfit — large print, saturated colours","Real working market location","Woven basket or calabash as a natural handheld prop","Layered gold accessories","Fashionable sandals or local artisan shoes"],
+    lighting:"Available market light — inconsistent, dappled, alive. Embrace all of it. Do not attempt to control or supplement.",
+    camera:"Move with the model through the market. Shoot candidly from behind stalls and produce displays. Mix of reportage and posed.",
+    editing:"Vibrant and warm. Lift the market's natural colours. Keep skin tones accurate and luminous — not filtered.",
+    platforms:["Instagram","TikTok","Pinterest"],
+    tip:"Build genuine rapport with market traders before the shoot day — some will happily interact naturally with the model on camera, making the content feel fully real." },
+
+  { id:33, title:"Holographic fever", aesthetic:"futuristic", series:"original",
+    vibe:"Reality has been upgraded. Every surface shifts colour. You cannot look away.",
+    concept:"Holographic and iridescent materials completely fill the frame — backdrop, outfit, accessories, floor. The entire image shifts and transforms depending on the angle it is viewed from. Shoot from multiple positions to capture the full spectrum shift. The model changes colour as the camera moves.",
+    props:["Holographic film sheet backdrop (photography supply companies)","Iridescent or fully holographic outfit","Holographic accessories — bag, boots, sunglasses","Multiple prism or crystal elements in frame","Optional: soap bubble wand for additional iridescence in frame"],
+    lighting:"Multiple light sources from different angles simultaneously to maximise the colour-shift response across all surfaces in the frame.",
+    camera:"Move the camera slowly during video capture — the colour shifts as angle changes. Shoot both slow stills and video for maximum content.",
+    editing:"Amplify the existing hue shifts — push the rainbow effect further in post. Add chromatic aberration as a deliberate creative treatment.",
+    platforms:["Instagram","TikTok","Pinterest"],
+    tip:"Holographic backdrop sheets are stocked by photography and event suppliers affordably and transform the entire feel of a shoot instantly. Worth buying to own." },
+
+  { id:34, title:"The slow burn", aesthetic:"luxury", series:"original",
+    vibe:"Anticipation is everything. Patience as power. Luxury slowed to its purest form.",
+    concept:"A series of ultra-slow, deliberate motion captures — a hand reaching for a crystal glass, eyes closing with complete slowness, fabric settling after a single turn. Filmed at 120fps and played back at 20-30% speed. The mundane becomes cinema. The ordinary becomes ritual.",
+    props:["Luxury interior environment — velvet, silk, marble surfaces","Elegant minimal outfit — nothing busy or loud","Slow-motion-responsive props: sheer silk fabric, a single candle being snuffed, liquid being poured, a necklace draped across a surface"],
+    lighting:"Sufficient for 120fps capture — needs substantial light volume. Large studio softboxes. A well-lit environment is technically mandatory for slow motion.",
+    camera:"120fps or higher (240fps for extreme slowness). Shoot tethered and review immediately. Each motion should last 3-5 seconds of action for 15-20 seconds of usable slow motion.",
+    editing:"Slow to 20-30% playback speed in edit. Warm cinematic grade. Layered ambient sound — not music — just the environment. For Reels, use a single held note of music.",
+    platforms:["Instagram","TikTok"],
+    tip:"The candle-snuff in slow motion — model blows out a candle at 120fps — is one of the most hypnotically beautiful and shareable luxury content moments that exist." },
+
+  { id:35, title:"Void walker", aesthetic:"edgy", series:"original",
+    vibe:"Walking between worlds. Nihilism as an aesthetic — and it is breathtaking.",
+    concept:"Model walks slowly and deliberately through fog or natural mist — early morning at a lake, riverside at dawn, or a fog machine in a large outdoor space. All-black outfit. A long coat or cape billows slightly with each step. Shoot from a considerable distance and gradually move closer across a series of frames.",
+    props:["Fog machine (hire) or natural mist location at dawn","All-black outfit — fitted underneath","Heavy leather boots","Long black coat or dramatic cape","Optional: large umbrella held open and facing backward"],
+    lighting:"Available misty morning light. Or: single strong LED backlight through the fog for a glow-halo silhouette effect.",
+    camera:"Long telephoto lens (200mm) for distance compression — the model and the fog are compressed together. Shoot the full progression from far to near.",
+    editing:"Full desaturation to near-black-and-white. Push cool blue tones. Reduce contrast in midtones for a flat matte fog aesthetic.",
+    platforms:["Instagram","TikTok","Pinterest"],
+    tip:"Early morning natural mist at a lake or river is free and extraordinary. Set a 5AM call time and be positioned before the model arrives. The light changes within 20 minutes." },
+
+  { id:36, title:"Pressure drop", aesthetic:"streetwear", series:"original",
+    vibe:"Unfiltered heat. Confidence that hits through a screen. No posing — only presence.",
+    concept:"Close-up, confrontational street shots. Model stares directly into the lens with complete intensity — no expression, no gesture, just the full weight of their presence. Tight crops on face, then on drip details, accessories, and hands. Absolutely no wide shots — only close and closer. Shot against a wall.",
+    props:["Street wall or corner with texture","Fitted statement outfit with strong accessories","Visible layered chains, statement rings, watch","Clean or bold footwear visible in waist-down shots","Optional: cigarette or blunt as editorial prop if appropriate for the brand"],
+    lighting:"Hard midday sun used confrontationally — or hard direct on-camera flash. The harshness is not a problem; it is the aesthetic.",
+    camera:"35mm lens, extremely close. Fill the frame with the model. The framing itself should feel like an invasion of space.",
+    editing:"Punchy and high contrast. Boost saturation in clothing colours. Skin texture is real — do not over-retouch.",
+    platforms:["Instagram","TikTok"],
+    tip:"Direct the model to maintain eye contact with the lens without ever breaking it. No smiling, no expression shifts. The stillness of the gaze is the entire power of this concept." },
+
+  { id:37, title:"Sacred geometry", aesthetic:"futuristic", series:"original",
+    vibe:"Mathematical beauty. The universe arranged with perfect intentionality. Pattern as power.",
+    concept:"Model placed within or intersected by geometric arrangements — circles of projected light, laser grid lines crossing the frame, geometric gobos creating patterned shadows across skin. Techwear or structured minimal outfit. Every element of the frame has intentional geometric meaning — nothing is placed by accident.",
+    props:["Laser light projector or geometric gobo for studio strobe","Structured minimal techwear outfit","Circular or geometric prop frames — hoops, acrylic squares, arch cutouts","Reflective floor surface","Optional: geometric body paint patterns on exposed skin"],
+    lighting:"Laser or LED geometric projections become the lighting. Set a very dark base exposure so the projected patterns are the primary illumination.",
+    camera:"Shoot from directly overhead for ceiling-projected geometry. Eye-level for laser lines crossing the face. Both in the same series.",
+    editing:"Black background. Geometric shapes heightened and isolated in post. Optional: subtle mathematical grid overlay at very low opacity.",
+    platforms:["Instagram","Pinterest","Website"],
+    tip:"Laser projectors designed for event or party use are widely available and inexpensive. They create extraordinary photographic patterns that look far more complex than their source." },
+
+  { id:38, title:"Cotton and dust", aesthetic:"minimal", series:"original",
+    vibe:"Raw, quiet, honest beauty. No performance required. This is what certainty looks like.",
+    concept:"Natural materials only — raw cotton fabric draped loosely, terracotta clay objects, unfinished wood, raw linen. Model in natural earth-toned minimal clothing, minimal or no makeup. The concept strips away everything artificial and finds beauty in the untreated, the unedited, the genuinely present.",
+    props:["Raw cotton or linen fabric draped naturally","Terracotta pots or clay sculptural objects","Unfinished wood plank or block","Simple natural-toned outfit — unbleached cotton, raw linen, warm beige","Dried grasses, seed heads, or botanicals"],
+    lighting:"Soft north-facing window light. Large white reflector on the shadow side. Nothing that creates a harsh edge or strong direction.",
+    camera:"Medium format or a film simulation preset. Shoot with breathing room in the crop — do not fill the frame. Let space be part of the composition.",
+    editing:"Matte, low contrast, lifted blacks, warm neutral grade. Remove any colour casts completely. This should feel like a photograph from 20 years ago that still feels true.",
+    platforms:["Instagram","Pinterest","Website"],
+    tip:"This concept performs extraordinarily well on Pinterest as a mood reference and saves thousands of times. Perfect composition is not optional — take the time to get it right." },
+
+  { id:39, title:"Bloodline", aesthetic:"afrocentric", series:"original",
+    vibe:"Lineage, legacy, connection across generations. The thread that cannot be broken.",
+    concept:"Representing intergenerational connection — either with an actual elder in the frame, or through symbolic props: traditional garments alongside modern streetwear, heirloom objects, family photographs. The frame tells the story of where someone comes from and what they are building.",
+    props:["Authentic traditional family garments or heirloom clothing","Elder accessories — headwrap, aged beaded necklaces, weighted rings","Modern contemporary accessories in contrast","Framed family photographs as set decoration","Heirloom object — jewellery box, hand-carved instrument, cloth wrapped bible or book"],
+    lighting:"Warm, soft window light with a large reflector. Intimate, not dramatic. This is a portrait of trust.",
+    camera:"Shoot hands and objects as much as faces — the details tell the story. Wide for context, macro for the heirloom objects.",
+    editing:"Warm, slightly faded, timeless grade — like a photograph taken with love decades ago that has not lost its colour.",
+    platforms:["Instagram","Pinterest","Website"],
+    tip:"Even if the concept is the model alone representing different generations through outfit changes, the execution with genuine intention and real heirloom objects is powerful beyond measure." },
+
+  { id:40, title:"Empire state of mind", aesthetic:"luxury", series:"original",
+    vibe:"The pinnacle. The view from the top. Everything earned. Nothing given.",
+    concept:"Rooftop shoot overlooking a city skyline at twilight — the precise blue hour after the sun has set but before the sky goes fully dark. Model in perfectly tailored luxury — an impeccable suit or structured gown. The city is below them. They look out over it, then they look back at the camera. Both directions say the same thing.",
+    props:["Rooftop access with clear city skyline view","Impeccably tailored luxury suit or architectural gown","Statement timepiece on the wrist","Optional: champagne flute held loosely","Optional: slim portfolio or briefcase as a prop"],
+    lighting:"City ambient light plus one portable LED panel for face fill. Shoot exclusively during blue hour — the 15-30 minutes after sunset when sky and city light are balanced.",
+    camera:"Wide lens for the city scale establishing shot. Portrait lens for the hero close-up. Both are essential. Pre-plan the sequence.",
+    editing:"Rich blue-hour grade — cool ambient sky, warm artificial city lights creating two-toned atmosphere. Luminous and cinematic.",
+    platforms:["Instagram","Pinterest","Website"],
+    tip:"Confirm rooftop access before the day. Blue hour is 15-30 minutes only. Miss it and you have a night shot or a sunset shot — not this. Timing is the entire concept." },
+
+  // ─────────────────────────────────────────────
+  // GEMINI SERIES 1 — PROCESS & STUDIO (41-49)
+  // ─────────────────────────────────────────────
+  { id:41, title:"The living moodboard", aesthetic:"minimal", series:"process",
+    vibe:"Where ideas come to life. The model is the creative process itself made physical.",
+    concept:"A floor-to-ceiling wall built from magazine cutouts, fabric swatches, Polaroid prints, colour samples, torn pages, and handwritten notes. The model physically interacts with the wall — pinning items into position, studying details through a magnifying glass, stepping back with arms crossed to assess the whole. The wall must look authentically lived-in, not staged. Raw creative energy mid-process.",
+    props:["Curated magazine cutouts (fashion and art publication pages)","Fabric swatches in a variety of textures — silk, denim, velvet, mesh","Printed Polaroid photos pinned at angles","Pantone or paint chip colour swatches","Blue tack, push pins, and washi tape","Large magnifying glass","Scissors and ruler visible on the desk below the wall","Printed reference images"],
+    lighting:"Soft diffused daylight or a large studio softbox from the side. Warm and even — like working natural light in a creative studio. No dramatic shadows.",
+    camera:"Wide shot to capture the full wall in context. Tight shots on hands pinning items or the magnifying glass over a specific detail. Time-lapse mode for video content.",
+    editing:"Warm film tone — slightly lifted blacks. Saturate the pinned items selectively. The wall should feel visually rich.",
+    platforms:["Instagram","TikTok","Pinterest"],
+    tip:"Build the moodboard wall the day before the shoot and leave it overnight so it develops an authentic layered, lived-in quality. Freshly pinned boards look too neat." },
+
+  { id:42, title:"The creative chaos desk", aesthetic:"minimal", series:"process",
+    vibe:"Organised chaos is still genius. The desk of someone actively building something important.",
+    concept:"A true top-down flat lay but with the model as its centrepiece. The desk surface is covered in coffee-stained cups, open sketchbooks mid-sketch, external hard drives, tangled cables, sticky notes with handwriting, an open laptop, loose prints. The model's hands are mid-sketch, or their head rests on the surface — exhausted but inspired. Shoot from a true 90-degree overhead position.",
+    props:["Multiple coffee cups — some showing dried coffee rings on the surface","Open sketchbooks with visible in-progress sketches","Two or three external hard drives","Tangled cables and adaptors","Sticky notes densely covered in writing","Open laptop with visible screen","Sharpened and broken pencils, uncapped markers","Studio-branded mug","Printed reference images, some crumpled"],
+    lighting:"Overhead natural light through a skylight or mounted LED panel positioned directly above the desk. Even and flat — this is top-down, shadows must be minimal.",
+    camera:"Ladder or ceiling-mounted position for true 90-degree overhead perspective. Wide lens to capture the full desk surface.",
+    editing:"Warm, editorial, slightly overexposed. Boost paper and fabric textures. Rich but not heavy.",
+    platforms:["Instagram","Pinterest","TikTok"],
+    tip:"Spend 30 minutes deliberately 'messing up' the desk in a controlled way before shooting. Place the coffee rings, crumple papers, scatter pencils. Controlled chaos still requires choreography." },
+
+  { id:43, title:"The developer designer POV", aesthetic:"futuristic", series:"process",
+    vibe:"The code and the creator become one. Screens as portals into another dimension of thought.",
+    concept:"Camera positioned behind or shooting through a large clear acrylic sheet representing a digital screen. The model's eyes reflect a ring light glow as if illuminated by screen light. They write ideas, equations, or sketches directly onto the glass facing the camera — the writing visible between us and their face. The line between creator and creation blurs.",
+    props:["Large clear acrylic or tempered glass sheet — minimum 3x4 feet","Window or glass markers in white and bright colours","Ring light positioned to hit the pupils and create the screen glow reflection","Laptop or monitor behind the model to add genuine screen backlight","Wired over-ear headphones","Dark background behind the model for contrast"],
+    lighting:"Ring light from directly in front to create the signature eye reflection. Monitor or laptop screen provides backlight and ambient glow from behind the model.",
+    camera:"Shoot through the glass — the writing appearing reversed (fix in post or write the text reversed on the glass pre-shoot). Tight on the eyes and hands alternately.",
+    editing:"Add a subtle CRT scan-line overlay at very low opacity. Cool blue-green tones throughout. Slight bloom effect on the eye highlights.",
+    platforms:["Instagram","TikTok","Website"],
+    tip:"Write the letters on the glass in reverse — mirror writing — so they appear correctly when photographed through the glass from the front. Practice this thoroughly before shoot day." },
+
+  { id:44, title:"The blueprint rollout", aesthetic:"minimal", series:"process",
+    vibe:"Grand plans exist before grand execution. The moment the vision becomes physical paper.",
+    concept:"Large-scale architectural blueprints or rolls of thick white paper as the central prop and environment. The model dramatically unrolls a 5-foot-wide sheet across the floor, points to specific coordinates, crouches to examine fine details, or sits surrounded by partially-unrolled plans. The scale of the paper dwarfs them — the plan is bigger than the person.",
+    props:["Architectural blueprint rolls (print custom at a reprographics shop — use your brand's logo or actual project plans)","Drafting tape and corner weights to hold paper flat","Wide-format paper rolls in white or cream","Technical drawing pencils and ruler","Drawing compass","Set square or architectural triangle","Hard hat or safety glasses as editorial prop optional"],
+    lighting:"Large overhead panel or natural daylight through a skylight. Even light is critical — no harsh shadows across the paper which would obscure blueprint details.",
+    camera:"Video: wide angle showing the full unrolling action in slow motion or time lapse. Photo: overhead for the full spread, or tight on where their finger points to a specific blueprint detail.",
+    editing:"Slightly cooled grade to lean into the blueprint blue tones. High clarity and sharpness on paper texture.",
+    platforms:["Instagram","TikTok","Pinterest"],
+    tip:"Print custom blueprints of your actual studio layout, a past project, or even an abstract geometric design at a reprographics company for a few pounds — it makes the concept completely authentic." },
+
+  { id:45, title:"The colour palette match", aesthetic:"minimal", series:"process",
+    vibe:"Precision as an art form. When the creative mind coordinates the world to its vision.",
+    concept:"The model wears an outfit that perfectly and exactly matches a large physical Pantone colour swatch — the colour name and number visible on the card. Everything in the frame — backdrop, the prop card, the outfit — is that single colour. The model holds the swatch against their eye, their outfit, or their lip. Clean, precise, quietly extraordinary.",
+    props:["Oversized printed Pantone cards or painted wooden blocks in your brand's colour palette","Monochromatic outfit perfectly matching one of the Pantone references","Solid-colour backdrop matching the same tone","Optional: palette of painted swatches laid out like a paint tray"],
+    lighting:"Even, clean studio lighting with zero colour cast — the colour accuracy of the concept depends on it. Large softbox from directly above or 45 degrees.",
+    camera:"Clean minimalist framing. Model centred or off-centre against the matching backdrop. Hold the Pantone card in various positions for different compositions.",
+    editing:"Extremely high saturation and clean colour accuracy. Ensure the printed Pantone number is legible. Remove all blemishes from the single-colour backdrop.",
+    platforms:["Instagram","Pinterest","Website"],
+    tip:"Order oversized custom Pantone cards printed at actual size from a specialist print house, or paint large wooden panels to match. The authenticity of a real Pantone number elevates the entire concept." },
+
+  { id:46, title:"The hard drive library", aesthetic:"futuristic", series:"process",
+    vibe:"Treating creative archives like museum artefacts. Data as the most precious material.",
+    concept:"A wall or shelving unit stacked with labelled external hard drives — each one a creative archive. The model wears pristine white archival gloves and handles each hard drive with the reverence of a museum conservator examining a priceless sculpture. The juxtaposition of mundane tech and ritual care is the entire concept.",
+    props:["Collection of 10-20 external hard drives in various sizes","White archival handling gloves","Custom-printed labels on each drive — project names, dates, archive codes","Organised shelving or stacked arrangement behind model","Blue LED strip light inside the shelving for ambient tech glow","Black or dark navy outfit to contrast with white gloves"],
+    lighting:"Subtle blue LED ambient from within the shelf unit. Front light from a large softbox — cool, clinical, precise.",
+    camera:"Slow, deliberate movement. Shoot extreme close-ups of gloved hands holding a single drive. Wide to show the full library of drives behind.",
+    editing:"Cool and cinematic — blue-teal grade. The white gloves should be clean and luminous against the dark outfit.",
+    platforms:["Instagram","TikTok","Pinterest"],
+    tip:"Film the slow-motion version (120fps) of the model picking up, examining, and replacing a hard drive. At 30% speed, the ritual quality of the action is strikingly beautiful." },
+
+  { id:47, title:"The in-frame frame", aesthetic:"edgy", series:"process",
+    vibe:"The art form becomes the art. A frame that frames itself framing you.",
+    concept:"Model holds or stands within a large ornate vintage frame or a neon-lit rectangular light tube. The frame becomes a portal or a mirror or a window depending on how it is used. For video: the camera physically moves through the frame — using it as a transition device. For still: the model holds the frame around their face, subverting portrait conventions.",
+    props:["Large ornate vintage gilt picture frame (minimum 30x40 inches)","Or: rectangular neon LED tube frame in brand colour","Contrasting backdrop behind the model that is different from the outer environment","Optional: second smaller frame nested inside the first"],
+    lighting:"Even lighting on the model inside the frame. Different, moodier lighting on the model outside the frame — to create two worlds.",
+    camera:"Camera lens physically moves through or up to the frame for a video transition. For stills: shoot from behind the model through the frame for an inverted portrait.",
+    editing:"For video: use the moment the lens crosses the frame plane as a transition cut. For stills: slightly different grade inside vs outside the frame.",
+    platforms:["Instagram","TikTok","Pinterest"],
+    tip:"The camera-moves-through-the-frame transition, when edited precisely, is one of the most saved and recreated video techniques on TikTok. Execute it with perfect smoothness." },
+
+  { id:48, title:"The 3AM sessions", aesthetic:"edgy", series:"process",
+    vibe:"Gritty, raw, high-contrast creative obsession. This is what the work actually looks like.",
+    concept:"Low-light, single harsh light source — a desk lamp casting one dramatic pool of light. Model in an oversized hoodie, surrounded by the detritus of deep work: pizza boxes, crushed water bottles, scattered papers, a glowing laptop screen. This is not glamorous. This is what making something real looks like. And it is beautiful.",
+    props:["Closed empty pizza boxes stacked","Desk lamp with a bare bulb or narrow beam","Oversized hoodie or worn-in sweatshirt","Cluttered desk surface — papers, markers, crumpled drafts","Glowing laptop screen","Multiple empty or half-full drinks","Headphones","Dark surrounding environment — only the lamp is lit"],
+    lighting:"Single harsh desk lamp as the only source. High contrast — one bright harsh pool, deep shadows everywhere else. Push ISO for digital grain.",
+    camera:"Direct flash photography at point-blank range for an alternative approach — raw and unflattering in the best way. Or: available single-lamp light only.",
+    editing:"High contrast, high grain, desaturated except for the warm lamp glow. This should look like it was shot at 3AM because conceptually it was.",
+    platforms:["Instagram","TikTok"],
+    tip:"The reality of this concept is its power — the model should genuinely look tired and deep in thought. This is not a styled shoot; it is a document of creative obsession." },
+
+  { id:49, title:"The client call satire", aesthetic:"streetwear", series:"process",
+    vibe:"The professional duality every creative knows. Two realities separated by a single camera frame.",
+    concept:"The highly-stylised version of a video call — one side of the split shows a professional blazer, perfect lighting, and a posed expression; the other side (or the bottom half) reveals pyjama bottoms, snacks, and chaos. Shot as a Reel or TikTok with the camera slowly revealing what is below the frame — the humour is the reveal.",
+    props:["Professional blazer or structured jacket for the upper half","Pyjama bottoms, lounge shorts, or joggers for the lower half","Ring light visible in frame (part of the visual joke)","Studio laptop showing a fake Zoom screen","Empty coffee mugs and snack wrappers below the frame line","Messy background hidden behind a virtual-meeting-ready tidy desk section"],
+    lighting:"Ring light positioned for the 'professional' upper half. Everything below the desk line can be harsh and unflattering — that is the joke.",
+    camera:"Reel/TikTok format — start framed on the upper professional half, then slowly tilt or zoom out to reveal the chaos below. Or use a static split-screen edit.",
+    editing:"Reel format. Snappy cut at the reveal moment. Subtitle overlays: 'What the client sees' / 'What is actually happening'. Sound reactive to the reveal.",
+    platforms:["TikTok","Instagram"],
+    tip:"Time the camera tilt to coincide with a trending audio reveal moment. This concept has enormous TikTok virality potential when executed with the right audio and timing." },
+
+  // ─────────────────────────────────────────────
+  // GEMINI SERIES 2 — EDITORIAL & HIGH-CONCEPT (50-57)
+  // ─────────────────────────────────────────────
+  { id:50, title:"The human statue", aesthetic:"luxury", series:"editorial",
+    vibe:"The model becomes marble. Beauty arrested at its most perfect, most permanent moment.",
+    concept:"The model is transformed into a classical marble sculpture — white powder, body paint, or flour coats exposed skin and hair. Draped in white cotton or muslin fabric. They hold a fixed pose of absolute stillness while the camera orbits them in a 360-degree arc. The human becomes an artefact.",
+    props:["Finely milled white flour or professional white body powder","White body paint for any exposed areas","White cotton muslin draped fabric — multiple yards","White-painted pedestal or riser block","Strong-hold white hair spray","Classical pose references from sculptural history — Rodin, Michelangelo"],
+    lighting:"High-key studio lighting — bright, even, minimal shadow. Simulate the feel of museum lighting on white marble. Multiple softboxes around the model.",
+    camera:"360-degree arc movement for video — orbiting the model on a smooth dolly or slider. For stills: multiple angles capturing the sculpture from different vantage points.",
+    editing:"Boost whites to near-overexposure. Remove all colour from skin tones to approach monochrome. Add a slight stone-texture overlay at low opacity.",
+    platforms:["Instagram","Pinterest","Website"],
+    tip:"Dust flour and powder incrementally — too much at once creates uneven coverage. A small hand fan held off-camera can create a beautiful 'dust falling' moment for slow-motion video." },
+
+  { id:51, title:"Chrome and reflections", aesthetic:"futuristic", series:"editorial",
+    vibe:"Futuristic liquid-metal energy. The model exists in a world of infinite surface.",
+    concept:"Mylar emergency space blankets and crinkled metallic sheets cover the walls and floor. Silver jewellery and chrome accessories everywhere. The crinkled Mylar creates distorted, abstract reflections of the model multiplied across the environment. A fan moves the material for video, creating rippling light-play across the whole frame.",
+    props:["Multiple emergency space blankets or large Mylar sheets","Large industrial fan","Silver and chrome jewellery — chains, geometric cuffs, rings","Metallic silver outfit or bodysuit","Optional: chrome spray-painted props — chairs, vases, objects"],
+    lighting:"Multiple light sources from different angles to create the maximum number of Mylar reflections. A ringlight positioned frontally creates a perfect circular reflection across all crinkled surfaces.",
+    camera:"Shoot into the Mylar directly, then pan to the model through the reflection. The distortion is the aesthetic.",
+    editing:"Push silver tones and highlights. Slightly cool grade. Add lens flares at the brightest reflection points.",
+    platforms:["Instagram","TikTok","Pinterest"],
+    tip:"Emergency space blankets cost almost nothing and can be purchased in bulk. They are the most cost-effective high-impact studio prop for this aesthetic." },
+
+  { id:52, title:"The glass box isolation", aesthetic:"edgy", series:"editorial",
+    vibe:"Beautiful entrapment. The tension between glass-perfect exterior and the pressure within.",
+    concept:"The model is enclosed within or pressed against large clear plexiglass or glass panels — hands and face pressed against the surface, breath fogging the glass. A spray bottle creates realistic rain or condensation drops. The glass separates the model from us, creating a voyeuristic frame within the frame.",
+    props:["Large plexiglass sheets — 4x8 feet each (rental from prop or display companies)","Spray bottle with water for condensation and rain drops","Minimal skin-toned or white outfit so the glass takes focus","Optional: UV light to create a glow effect through the glass"],
+    lighting:"Backlit through the plexiglass from behind for a ghostly glow effect. Front light at low intensity to keep the model visible without killing the backlight atmosphere.",
+    camera:"Shoot from close against the glass front — so the model's hands or face press right to the lens plane. Also shoot from distance to show the full glass environment.",
+    editing:"Slightly blue-toned and cold — this is a story about isolation. The glass and water drops should be razor sharp.",
+    platforms:["Instagram","TikTok","Pinterest"],
+    tip:"Plexiglass sheets can be rented from exhibition display companies at low cost. Ask for optically clear (not slightly blue-tinted) perspex for the cleanest glass effect." },
+
+  { id:53, title:"Monochrome movement", aesthetic:"minimal", series:"editorial",
+    vibe:"One colour contains all depth when you know how to light shadow within it.",
+    concept:"Everything in the frame is a single colour — backdrop, clothing, furniture, props, even the model's accessories. Three options: full red, full blue, or your brand's primary colour. The only variation in the frame is shadow depth, material texture, and form. The model does not disappear — they emerge through the light within the monochrome.",
+    props:["Full monochrome outfit in the chosen colour","Solid-colour backdrop painted or fabric in identical tone","Prop: a chair or stool in the same colour (painted if needed)","Optional: phone, cup, or object all spray-painted in matching colour"],
+    lighting:"Side directional lighting with strong shadows to create depth — without shadow, a monochrome shoot becomes flat. The light is doing all the visual work.",
+    camera:"Shoot from multiple angles to find where the shadows create the best form definition. Square format works particularly well.",
+    editing:"Push colour saturation for the hero images. Create a black-and-white version for contrast. Remove all stray non-matching colours in post.",
+    platforms:["Instagram","Pinterest","Website"],
+    tip:"Full red monochrome is the most striking option and drives exceptional engagement. Blue tones create a more introspective editorial mood. Let the brand decide the colour direction." },
+
+  { id:54, title:"The shadow puppet", aesthetic:"futuristic", series:"editorial",
+    vibe:"The brand projected onto the body. Typography as light. Identity made physical.",
+    concept:"A gobo or stencil placed over a hard studio strobe projects precise shapes, letters, or the studio's logo directly onto the model's skin, face, and outfit. The model's body becomes the canvas for the brand's visual identity. Alternatively: a projector casts the brand's full visual identity system across the model.",
+    props:["Custom-cut metal gobo stencil (the studio logo or geometric shape) or projector","Hard studio strobe or spotlight","Neutral-toned outfit so the projected pattern shows clearly","Flat matte-finish skin — no oil or shimmer that would wash out the projection"],
+    lighting:"Single hard strobe through the gobo as the primary source. Everything else dark. The projected shape is the light.",
+    camera:"Shoot at the angle where the projected shape lands most clearly on the face and body simultaneously.",
+    editing:"Enhance the sharpness of the projected edge. Darken the areas outside the projection for maximum contrast. The projection should feel laser-precise.",
+    platforms:["Instagram","Pinterest","Website"],
+    tip:"Have the gobo cut from sheet metal by a laser-cutting service using your brand's exact logo vector. This gives you a permanent studio tool and the logo-projection visual for every future shoot." },
+
+  { id:55, title:"The floating accessory", aesthetic:"futuristic", series:"editorial",
+    vibe:"Surrealism with a studio toolkit. Objects defy gravity; the model commands the impossible.",
+    concept:"Studio props — cameras, books, hard drives, headphones, sunglasses, jewellery — are suspended from the ceiling with clear fishing line at different heights around the model. The model interacts with the floating objects as though they are simply present in space. Clean the fishing lines in post for a genuine surrealist float effect.",
+    props:["Clear monofilament fishing line (strong gauge, 50lb minimum)","Ceiling rigging points or a lighting truss bar","Studio props to float: camera bodies, books, hard drives, accessories, jewellery","Neutral backdrop so props are isolated against a clean background","White gloves for handling objects without fingerprints"],
+    lighting:"Even studio lighting — front soft box and fill. Ensure the fishing line is lit as little as possible to minimise the post-processing work.",
+    camera:"Shoot from multiple angles. The overhead angle looking down at floating props around the upward-gazing model is particularly powerful.",
+    editing:"Remove all visible fishing lines carefully in post using a healing brush. The objects should appear genuinely weightless.",
+    platforms:["Instagram","Pinterest","Website"],
+    tip:"Tie fishing line to objects before the shoot and test the hang heights. An assistant off-camera can hold some lines to allow repositioning between shots — much faster than re-rigging." },
+
+  { id:56, title:"Taped in", aesthetic:"edgy", series:"editorial",
+    vibe:"Industrial materials as fashion. Restriction and breakout as a visual language of power.",
+    concept:"The model is wrapped, crossed, and decorated with industrial duct tape, caution tape, or custom printed studio-branded packing tape. The tape crosses their body in diagonal or geometric patterns — constraining and structural, but also sculptural and intentional. The shoot includes both the wrapped state and the 'breakout' moment.",
+    props:["Duct tape in multiple colours — black, silver, yellow","Caution tape (yellow and black)","Custom printed studio-branded packing tape (orderable in small quantities)","Simple undergarment or minimal outfit — the tape is the primary costume","Safety scissors for quick removal between shots"],
+    lighting:"Hard directional side lighting to show the texture and dimensional quality of the tape surface.",
+    camera:"Shoot both tight on tape patterns as abstract texture and wide to show the model's full physicality. The 'breakout' tear should be video — 120fps slow motion.",
+    editing:"High contrast, gritty texture. The tape should appear structural and bold, not playful. Desaturate the skin tones to let the tape colour lead.",
+    platforms:["Instagram","TikTok","Pinterest"],
+    tip:"The slow-motion tape-tearing sequence — model dramatically tearing the tape from their body — is the hero video clip for this concept. Shoot at 120fps and play at 30%." },
+
+  { id:57, title:"The fabric wind tunnel", aesthetic:"luxury", series:"editorial",
+    vibe:"Pure textile motion. The fabric is alive. The model is the calm centre of movement.",
+    concept:"Ten or more yards of the lightest possible fabric — silk chiffon or tissue-weight tulle — deployed into a powerful fan wind stream. The model stands or moves at the centre while fabric billows, arcs, and waves around them in all directions. Freeze the fabric at its peak extension with a fast shutter, or shoot at 120fps for slow-motion cascades.",
+    props:["10-15 yards of silk chiffon or tissue-weight tulle (multiple colours or all white)","Two high-powered industrial fans positioned at different angles","Neutral backdrop — the fabric is the visual element","Secure anchoring for any fabric tied to the model to prevent completely losing control"],
+    lighting:"Front softbox to illuminate the translucent fabric from within. Backlight at a lower intensity to give the fabric dimension and glow.",
+    camera:"Fast shutter (1/2000s minimum) to freeze the fabric at its most dramatic mid-air position. Burst mode at peak fan power.",
+    editing:"Clean and beautiful. The fabric colour should be rich and pure. Remove any stray threads or backdrop imperfections.",
+    platforms:["Instagram","Pinterest","TikTok"],
+    tip:"Two fans at different angles create unpredictable, naturally beautiful fabric movement that one fan cannot. The chaos of competing airflows makes the fabric behave organically." },
+
+  // ─────────────────────────────────────────────
+  // GEMINI SERIES 3 — RETRO-FUTURISM & TECH (58-64)
+  // ─────────────────────────────────────────────
+  { id:58, title:"90s office core", aesthetic:"futuristic", series:"retro",
+    vibe:"Brutalist corporate-chic. The beige grid of a forgotten corporate world, made fashion.",
+    concept:"Recreate the exact aesthetic of a late-90s corporate office — beige plastic computers, corded desk phones, grey suited model, flickering fluorescent overhead lights. Shot with a degraded handheld camcorder filter overlaid. The model is robotic, bored, perfectly still within the absurdity. Dead-pan comedy with high-fashion execution.",
+    props:["Beige CRT or box-style computer monitors (thrift stores)","Corded desk phones — multiple on a crowded desk","Oversized grey or beige suit, shoulder pads ideal","Fax machine or old printer","Manila folders and paperwork stacked","Retro desk fan (beige)","Optional: calculator, Rolodex"],
+    lighting:"Simulated fluorescent overhead light — cold, green-tinted, flat, and unflattering. This is intentional and integral to the concept.",
+    camera:"Shoot on a deliberately degraded setting — or overlay a genuine camcorder filter. Handheld, slightly unstable framing adds to the 90s documentary feel.",
+    editing:"VHS tape scan lines, colour bleed, timestamp text in the corner. Reduce resolution aggressively. This should look genuinely degraded.",
+    platforms:["Instagram","TikTok"],
+    tip:"A genuine camcorder filter app (VHS Camcorder, Rarevision VHS) on a second smartphone held next to the camera can output the look in real time for the most authentic result." },
+
+  { id:59, title:"The CRT glow", aesthetic:"futuristic", series:"retro",
+    vibe:"Before the internet was clean. Light from screens that flickered. The original digital glow.",
+    concept:"All studio lights off. Multiple stacked CRT monitors — thrifted from electronics stores — are the only light sources. Each screen plays a different looping visual: static, glitch patterns, abstract data, or an early internet-era graphic. The model's face and body are lit entirely and only by the collective flicker of multiple screens.",
+    props:["5-10 CRT monitors in a stacked and arrayed arrangement","HDMI-to-composite adaptors to play looping video on each screen","Custom looping video content: glitch patterns, static, data streams, early internet graphics","Dark environment — all natural and studio light blocked","Optional: neon LED tube accent behind the monitor stack"],
+    lighting:"CRT screens are the only light source. This is the entire concept. Ensure enough screens to produce sufficient illumination for the camera to expose correctly.",
+    camera:"All available light mode. ISO pushed to 3200-6400. f/1.4-f/2. Shoot at the moment of maximum screen brightness in the flicker cycle.",
+    editing:"Boost the cool blue-green screen glow on skin. Add CRT scan line texture overlay. Reduce sharpness slightly for the screen-proximity softness of old monitor light.",
+    platforms:["Instagram","TikTok","Pinterest"],
+    tip:"Source CRT monitors from charity shops, electronics recyclers, or Facebook Marketplace — they are often free. You need at least 5 to generate enough light for a proper exposure." },
+
+  { id:60, title:"Laser focus", aesthetic:"futuristic", series:"retro",
+    vibe:"Geometric precision cuts through everything. Data lines made visible. The grid is real.",
+    concept:"A haze machine fills the space with a thin atmospheric mist. Multiple handheld or rigged laser pointers project geometric lines across the entire environment — across the model's face, body, and through the surrounding air. The lasers and haze together create visible beam corridors of pure light. Geometric, precise, cinematic.",
+    props:["Haze machine (hire essential — haze not fog, which is too thick)","Multiple handheld and rigged laser pointers (red, green, blue)","Rigging stands to fix lasers at precise angles","Dark outfit so the laser lines show across clothing","Protective laser-safe eyewear for all persons in the space"],
+    lighting:"Dark base environment essential. The lasers are the light. A single very dim backlight can separate the model from the background.",
+    camera:"Long exposure (1-3s) with the model still for light-trail lasers. Or standard shutter with the haze making the beams visible as corridors of light.",
+    editing:"Increase the vibrancy of the laser colours. Deepen the background blacks. This should feel like a system-level diagram of the universe.",
+    platforms:["Instagram","TikTok","Website"],
+    tip:"Safety is critical: ensure only Class 2 (<1mW) laser pointers are aimed near any person's eyes. Never point lasers directly into eyes even at low power. Laser-safe eyewear for all in the space." },
+
+  { id:61, title:"Thermal vision", aesthetic:"futuristic", series:"retro",
+    vibe:"Every body has a heat signature. The camera sees what the eye cannot.",
+    concept:"Shoot a standard studio portrait with a hard blue gel on one side and strong orange-amber on the other — the precise two-toned temperature contrast of a real thermal camera image. The editing transforms this into a convincing thermal vision gradient — the hottest points (face, hands) glowing orange-white, the coolest areas (background) dropping to deep blue.",
+    props:["Blue colour gel for one studio strobe","Amber or orange colour gel for the opposing strobe","Minimal neutral outfit that does not compete with the colour transformation","Optional: printed thermal camera screenshot as a prop reference"],
+    lighting:"Hard blue strobe from one side, hard amber strobe from the other. Very little fill — the dual-colour contrast is the whole concept.",
+    camera:"Standard portrait setup. This concept lives primarily in the editing — shoot cleanly for maximum post-production flexibility.",
+    editing:"Apply a thermal gradient map in post — white at brightest highlights moving through orange, yellow, green, to blue at darkest shadows. Remove all skin colour accuracy — replace with the thermal palette entirely.",
+    platforms:["Instagram","TikTok","Pinterest"],
+    tip:"There are free Photoshop thermal camera gradient map presets available online. Download several and test before the shoot to understand which colour palette you are editing toward." },
+
+  { id:62, title:"The glitch human", aesthetic:"edgy", series:"retro",
+    vibe:"The digital world has infected the physical body. Reality stutters. The model skips frames.",
+    concept:"The model moves in deliberately jerky, stutter-motion increments — short, precise, robotic movements that suggest a corrupted video file. For video: shoot normally and remove every third frame in editing to create a digital 'twitch'. For stills: multiple exposure of the same model in slightly different positions within one frame creates the stutter visually.",
+    props:["Minimal techwear or stark monochrome outfit","Clean backdrop — white, black, or grey","Optional: electrical cables tangled around body for visual metaphor"],
+    lighting:"Flat, even, clinical studio lighting. The glitch effect should not compete with lighting drama.",
+    camera:"Video: shoot at standard 24fps with deliberate choppy model movement. Still: multiple exposure mode with small positional shifts between each exposure.",
+    editing:"Video: cut every 2-3 frames at random intervals. Overlay RGB channel split for 2-3 frames in each glitch section. Add horizontal displacement bands. Still: layer the exposures with slight positional offset and varying opacity.",
+    platforms:["Instagram","TikTok"],
+    tip:"Practice the stutter movement with the model before rolling: they should make a move, hold it, then snap to the next position — never transitioning smoothly. The snap is everything." },
+
+  { id:63, title:"Data overload", aesthetic:"futuristic", series:"retro",
+    vibe:"Submerged in information. The creative mind processes more data than any machine.",
+    concept:"A projector in a completely dark room casts scrolling green code, data streams, or matrix-style character rain across the model's face, body, and the surrounding environment. The model stands still, eyes closed or open with presence, as data flows across their skin and through the space around them. They are the processor. They are the machine.",
+    props:["High-lumen projector (minimum 3000 lumens)","Custom looping video content: scrolling code, data streams, matrix character rain, JSON, hexadecimal strings","Completely dark environment","Matte-finish dark outfit so the projection shows on both face and clothing","Laptop to loop the projection content"],
+    lighting:"The projector IS the light. Everything else must be dark. One subtle rim LED at very low intensity can separate the model from the background.",
+    camera:"Standard portrait framing. Expose for the bright projection — the ambient dark environment handles itself.",
+    editing:"Sharpen the projected text to be readable. The green coding aesthetic should be deep emerald — not lime. Add a very slight green colour cast to the shadows.",
+    platforms:["Instagram","TikTok","Pinterest"],
+    tip:"Create the looping code content in advance using a code animation tool or a simple terminal screensaver recorded to video. The content loops and plays from the laptop through the projector." },
+
+  { id:64, title:"The space-age creative", aesthetic:"futuristic", series:"retro",
+    vibe:"Retro-futurism: 1969's vision of tomorrow, applied to today's creative work.",
+    concept:"Model in a bubble helmet or large spherical visor, metallic white or silver outfit, minimal white furniture suggesting a space-age habitat. The overall aesthetic is the retrofuturism of Space Age design — 1960s optimism about tomorrow's world. Shot with a wide-angle or fisheye lens to create a rounded 'portal view' aesthetic.",
+    props:["Bubble helmet or large spherical face visor (theatrical or prop hire)","Metallic white or silver full-length outfit","White minimalist furniture — Saarinen tulip chair or Eames replica works perfectly","White seamless backdrop","Inflatable or structural dome element (optional)","Chrome or white accessories only"],
+    lighting:"Clean, high-key studio lighting — bright, optimistic, NASA-briefing-room energy. Large softboxes from both sides with overhead fill.",
+    camera:"Wide-angle or fisheye lens for the portal effect. Include circular framing to reference the bubble helmet viewpoint.",
+    editing:"Bright, slightly overexposed and clean. Push whites. Reference the aesthetic of NASA photography from the Apollo era — optimistic and luminous.",
+    platforms:["Instagram","TikTok","Pinterest"],
+    tip:"Bubble helmets can be hired from theatrical costume suppliers and cosplay prop retailers. Confirm sizing in advance — they vary considerably and must fit the model's head comfortably." },
+
+  // Analogue vs Digital and Wired Human
+  { id:65, title:"Analogue vs digital", aesthetic:"minimal", series:"retro",
+    vibe:"Two eras of creation face each other. The tactile against the invisible. Both are real.",
+    concept:"A perfect split-screen or diptych — left frame: model with a vintage film camera, classic look, film simulation grade, warm textures. Right frame: the same model with a modern professional camera rig, clean contemporary styling, precise and sharp. Same person. Two creative worlds. The juxtaposition questions which is more authentic.",
+    props:["Left frame: vintage 35mm film camera (Canon AE-1, Pentax K1000 or similar)","Left frame: vintage-style clothing — relaxed, warm-toned, slightly worn","Right frame: modern mirrorless camera and lens setup","Right frame: clean contemporary technical outfit — minimal, precise","Matching neutral backdrop on both sides for clean split"],
+    lighting:"Left frame: warm, slightly imperfect tungsten or natural window light. Right frame: clean, precise, professional studio lighting — the difference in lighting reinforces the concept.",
+    camera:"Shoot both frames in the same session. The framing should be as near-identical as possible so the split feels precise and intentional.",
+    editing:"Left frame: heavy film simulation — grain, lifted blacks, warm cast. Right frame: clean, colour accurate, sharp. Apply as presets before combining.",
+    platforms:["Instagram","Pinterest","Website"],
+    tip:"The more exact the framing, model position, and background match between the two frames, the more powerful the split-screen contrast becomes. This requires careful planning and measurement." },
+
+  { id:66, title:"The wired human", aesthetic:"futuristic", series:"retro",
+    vibe:"Being hardwired into the system. Connectivity made physical and visible.",
+    concept:"The model is tangled within a dense mess of colourful Ethernet cables, telephone cables, USB and power cords — some plugging into a modern device they hold, others trailing away off-frame as if connected to an invisible system. The cables are both costume and metaphor. The model is both constrained and powerful.",
+    props:["Large quantity of colourful Ethernet cables — Cat5, Cat6 in various colours","Telephone coiled cables","USB and power extension cables","Modern laptop or tablet as the device they interact with","Neutral backdrop so the cables' colours dominate","Optional: cable trunking and labelled patch panels behind model"],
+    lighting:"Even studio lighting — the colour variety of the cables is the visual interest. Do not add dramatic lighting that would compete.",
+    camera:"Wide to show the full cable environment. Tight for close-ups of where cables meet hands and the device screen.",
+    editing:"Boost the cable colours to be bold and saturated. The cables should feel overwhelming — the model is genuinely submerged in them.",
+    platforms:["Instagram","TikTok","Pinterest"],
+    tip:"Source cables from electronics recyclers and computer disposal services — they often have huge volumes available cheaply. The more cables, the more powerful the visual density." },
+
+  // ─────────────────────────────────────────────
+  // GEMINI SERIES 4 — LIFESTYLE & BRAND IDENTITY (67-77)
+  // ─────────────────────────────────────────────
+  { id:67, title:"The coffee run stylised", aesthetic:"streetwear", series:"lifestyle",
+    vibe:"High-fashion version of the most ordinary daily ritual. The mundane made extraordinary.",
+    concept:"Model walking toward the camera at full momentum, four full coffee trays stacked in their hands, designer sunglasses on, studio-branded tote bag over one shoulder. Street-style photography at its highest execution — the confident, slightly chaotic energy of someone holding the entire studio's morning order. Shot at peak stride.",
+    props:["Four coffee trays — full or filled with props mimicking cups","Studio-branded tote bag or canvas bag","Designer or bold sunglasses","Airpods or earphones visible","Sharp clean outfit — casual elevated: good jeans, a strong top, clean trainers"],
+    lighting:"Overcast daylight for even, flattering street light. Or clean midday sun from directly above for an editorial shadow.",
+    camera:"Street-style: walk toward the camera with the photographer stepping backward to maintain distance. 85mm or 135mm for compression. Shoot at waist height for a natural, candid street frame.",
+    editing:"Clean, warm street photography grade. Film simulation. High clarity on the accessories and the cup trays.",
+    platforms:["Instagram","TikTok"],
+    tip:"Do not shoot the coffee run static — the model must be in genuine motion, walking directly at the camera with confident momentum. The energy is in the stride." },
+
+  { id:68, title:"The portfolio flip", aesthetic:"luxury", series:"lifestyle",
+    vibe:"Physical work as a luxury object. The tactile luxury of printed creative output.",
+    concept:"An exquisitely printed studio portfolio or lookbook is the hero object. The model handles it with reverence — turning pages slowly, examining specific spreads closely, holding it up to the light. Shot tightly on the hands and the sound of pages turning. This is an ASMR content piece — the audio is as important as the visual.",
+    props:["High-quality printed portfolio or lookbook from the studio's real work","Neutral background — desk or table surface in warm wood or marble","Clean, minimal hand styling — one quality ring","Simple manicure — the hands must be photographed beautifully"],
+    lighting:"Soft even lighting from above. No harsh shadows on the pages — the spreads inside the portfolio need to be legible.",
+    camera:"Macro lens for extreme close-ups of page textures and hand details. Focus on the interaction between fingertips and the paper edge as pages turn.",
+    editing:"Warm, editorial and clean. The portfolio cover should be razor-sharp.",
+    platforms:["Instagram","TikTok","Pinterest"],
+    tip:"Record the audio of the pages turning with a separate high-quality microphone. The sound design of this piece — the crisp paper texture — is what makes it genuinely ASMR and premium." },
+
+  { id:69, title:"Wait I have an idea", aesthetic:"minimal", series:"lifestyle",
+    vibe:"The lightbulb moment. Pure creative inspiration caught exactly as it strikes.",
+    concept:"The model is in the middle of something completely mundane — eating, sipping coffee, waiting. Then: they pause. A realisation hits. They reach urgently for a napkin or the nearest scrap of paper and begin scribbling something intensely. Shoot as a Reel or TikTok — the transition from ordinary to inspired. Also shoot the napkin sketch as a beautiful standalone still.",
+    props:["Paper napkin and bold marker pen","Coffee or meal as the 'mundane' prop","Desk or café table surface","Simple casual outfit — nothing editorial","The written idea on the napkin should be real — a genuine brand concept, sketch, or lyric"],
+    lighting:"Casual, natural daylight. Café-style or kitchen table light. This must feel completely unplanned.",
+    camera:"Shoot as a Reel: wide shot of the mundane moment, reaction close-up, hand writing close-up. For stills: overhead flat lay of the napkin with the sketch as a standalone piece.",
+    editing:"Warm, casual, candid. The napkin sketch should be legible and feel real — not staged. This is designed to feel like a genuine documentary capture.",
+    platforms:["TikTok","Instagram"],
+    tip:"The napkin sketch idea should be genuinely creative and interesting — something the audience would actually want to know more about. The content of the napkin is as important as the concept." },
+
+  { id:70, title:"Studio uniform", aesthetic:"streetwear", series:"lifestyle",
+    vibe:"Brand identity worn on the body. The uniform is the message.",
+    concept:"Showcasing the studio's own branded merchandise — hoodies, t-shirts, hats — worn with full intentionality. Either multiple models in the same uniform (group energy), or the same model appearing cloned across the frame through a tripod-locked multi-shot composite (the studio's single most loyal employee). Clean, confident, brand-first.",
+    props:["Studio branded hoodies, t-shirts, or technical jackets","Brand-logo hats — cap, beanie, or bucket hat","Clean neutral studio or outdoor location","Tripod (essential for the clone composite approach)"],
+    lighting:"Clean, bright, even. This is a product and brand shot as much as a fashion shot. The merch must be clearly visible and beautifully rendered.",
+    camera:"Tripod locked off completely for the clone composite (same frame, model in different positions, merged in post). OR: multiple models shot together in the same frame.",
+    editing:"Clean and brand-accurate. The merch colours should be colour-accurate. Add a subtle grain and lifestyle feel so it does not look like a catalogue shoot.",
+    platforms:["Instagram","TikTok","Pinterest"],
+    tip:"The tripod-lock clone composite requires the model to move between positions without disturbing the frame. Mask and merge in Photoshop using 'auto-align layers' for precision." },
+
+  { id:71, title:"The commute", aesthetic:"streetwear", series:"lifestyle",
+    vibe:"The journey is part of the work. Movement as meditation. Cities as studios.",
+    concept:"The model in transit — bus window, train carriage, taxi seat — looking out at the moving world. Slow shutter speed (1/15s-1/30s) creates motion blur in the passing background while the model remains sharp, anchored. The world moves; the creative is still. Or: model in focus, city streaking past in pure colour and light.",
+    props:["Headphones — over-ear, visible and intentional","Window seat location — bus, train, tram, or car","Casual but considered outfit — the commute uniform","Optional: notebook or phone in hand"],
+    lighting:"Available transport window light — natural daylight or city ambient light at night. No artificial augmentation possible.",
+    camera:"Slow shutter (1/15s to 1/30s) while model is stationary against the moving vehicle. The model must be completely still — any movement blurs them. Or: panning technique following the model's movement.",
+    editing:"Enhance the motion blur streaks — increase directional blur in the background separately. The model should be razor sharp.",
+    platforms:["Instagram","TikTok","Pinterest"],
+    tip:"Shoot the slow-shutter commute frames during a journey rather than staging it — the unpredictable background light and colour creates more interesting results than any recreation." },
+
+  { id:72, title:"The after hours celebration", aesthetic:"luxury", series:"lifestyle",
+    vibe:"The wrap party you actually wanted to attend. Real celebration, not content.",
+    concept:"The studio party or project wrap-up — a disco ball, direct on-camera flash, confetti mid-air, champagne glasses raised. Shot in the loose, direct, slightly over-exposed style of real party photography from the 1990s. This should feel like documentation, not curation. The joy is the content.",
+    props:["Hanging mirror disco ball","Confetti (multiple throws needed — shoot in burst)","Champagne or sparkling water in flutes raised mid-toast","Direct on-camera flash — leave it flat and harsh","Everyone in their best but slightly dishevelled — mid-celebration styling","Party streamers or decorative lights"],
+    lighting:"Direct on-camera flash only — flat, harsh, slightly overexposed. This is the aesthetic. No additional lighting.",
+    camera:"Shoot in burst mode during the confetti throw. The frame where confetti is densest and expressions are most alive is the hero shot.",
+    editing:"Slight overexposure. Boost the flash-hit highlights. Film simulation for the party-photo documentary look. Do not remove red-eye — it adds authenticity.",
+    platforms:["Instagram","TikTok"],
+    tip:"Throw the confetti from directly above and slightly behind the camera — it falls toward the lens and fills the frame most densely. Do multiple throws for enough frames to choose from." },
+
+  { id:73, title:"The gear check", aesthetic:"minimal", series:"lifestyle",
+    vibe:"Ritualistic care for the tools of creation. Reverence for the instruments.",
+    concept:"The highly detailed, meditative process of cleaning and checking photographic equipment — lens elements polished with a microfibre cloth, air bulb blown across a sensor, lens caps replaced with deliberate care. Shot in extreme macro for the close-up details, and wide for the full equipment spread on a clean surface. The creative's relationship with their tools, made intimate.",
+    props:["Camera bodies and prime lenses arranged on a clean surface","Air bulb blower","Microfibre cleaning cloths","Lens cleaning solution","Lens caps and body caps","Clean white or neutral surface — marble, linen, or solid colour","Well-maintained hands — clean, one quality ring maximum"],
+    lighting:"Soft directional light from one side to catch the glass elements of the lenses beautifully. Daylight from a window works perfectly.",
+    camera:"Macro lens for extreme close-ups of glass elements and cleaning details. Wide for the full gear spread layout. Both are necessary.",
+    editing:"Clean, sharp, warm neutral grade. Lens elements should flare and sparkle slightly in the directional light.",
+    platforms:["Instagram","TikTok","Pinterest"],
+    tip:"The most engaging frame is the macro close-up of a lens element being gently polished — the glass, the reflection in it, the cloth. This is deeply satisfying to watch and performs well as video." },
+
+  { id:74, title:"The brainstorm floor", aesthetic:"minimal", series:"lifestyle",
+    vibe:"Thinking happens at ground level. The floor as the most creative workspace.",
+    concept:"The model is spread out on the floor — on a rug or directly on clean boards — surrounded by their 'thoughts': open sketchbooks, torn paper sketches, mind-map pages, a laptop, polaroid prints, reference images. Lying on their stomach, or sitting cross-legged in the middle of the spread. Shot from directly above, the floor becomes the most interesting workspace in the world.",
+    props:["Large area rug or clean floor surface","Open sketchbooks with in-progress work","Laptop open","Multiple loose sketches and mind-map papers","Polaroid reference prints","Markers and pencils","Pillows for the model to lean on","Coffee cup"],
+    lighting:"Even overhead natural light or ceiling-mounted LED panel. This is a top-down shot — no directional side shadows.",
+    camera:"Ladder or elevated position for a true 90-degree overhead perspective. Wide lens to capture the full spread around the model.",
+    editing:"Warm, editorial, slightly lifted. The papers and sketches should be legible and feel genuinely creative — not empty.",
+    platforms:["Instagram","Pinterest","TikTok"],
+    tip:"Place actual, real, in-progress work on the papers and sketchbooks. The audience can read the content and will engage more when they see genuine creative thinking on the page." },
+
+  { id:75, title:"The signature", aesthetic:"minimal", series:"lifestyle",
+    vibe:"Signing off on greatness. Authority in a single gesture.",
+    concept:"The model stands on the opposite side of a large glass pane from the camera. They face the camera and write the studio's logo or their own creative signature in white ink marker directly onto the glass. The camera records this from the front — the writing grows toward us. As they finish signing, they look up directly into the lens. Brand identity as a physical act.",
+    props:["Large glass pane or plexiglass sheet — minimum 3x4 feet on a stand","White paint pen or white ink marker","Clean, minimal outfit — this is not about the clothes","Simple neutral background behind the model (opposite side of the glass from camera)"],
+    lighting:"Even lighting from both sides of the glass so the model is visible and the white ink writing is legible simultaneously.",
+    camera:"Camera shoots through the clean glass — so we watch the writing form directly toward us. Focus on both the hand and the emerging signature.",
+    editing:"Enhance the white ink contrast against the glass. At the moment they look up, this is the hero frame — hold on it.",
+    platforms:["Instagram","TikTok","Pinterest"],
+    tip:"The model must write the logo or signature in mirror-writing so it appears correctly from the camera's side of the glass. Practice extensively before the shoot." },
+
+  { id:76, title:"The blindfolded visionary", aesthetic:"luxury", series:"editorial",
+    vibe:"Seeing beyond the physical. The most creative eyes are closed.",
+    concept:"The model wears an elegant silk blindfold — custom embroidered with the studio name or a symbol. Despite being unable to see, they act out heightened sensory awareness — feeling textures, reaching toward sounds, navigating space with their hands. The visual language of insight that transcends sight. Beautiful and conceptually layered.",
+    props:["Silk blindfold — custom embroidered with studio name or logo","Interesting textural objects for the model to feel — fabric, stone, bark, glass","Minimal, elegant outfit","Clean studio or minimal location — nothing competing with the concept","Optional: scattered tactile prop objects at their feet"],
+    lighting:"Soft, directional, painterly light. Rembrandt lighting with one main source from 45 degrees — the shadow across the blindfolded eye creates depth.",
+    camera:"Stay tight on the face and hands. The expression and the reaching hands are the entire story. Multiple orientations — portrait and landscape.",
+    editing:"Warm and soft. Slight haze. The skin and silk should be beautifully rendered. This is a beauty and concept image.",
+    platforms:["Instagram","Pinterest","Website"],
+    tip:"Brief the model to think of something they genuinely love that they cannot see — the authentic expression of that internal focus makes the difference between a costume and a concept." },
+
+  { id:77, title:"The coming soon tease", aesthetic:"edgy", series:"lifestyle",
+    vibe:"The most powerful moment before release. Anticipation as aesthetic.",
+    concept:"A project or product is hidden — held behind frosted glass, obscured by deep shadows, wrapped in opaque fabric. Only a silhouette is visible, or a partial edge, or a single colour. The model holds the mystery object in various positions. This is a teaser campaign execution — the withholding of information is the content. Curiosity is the currency.",
+    props:["Frosted glass or frosted acrylic panels","Dark fabric for wrapping and obscuring","The actual studio project or product — or a prop stand-in","Strong directional backlighting to create clean silhouettes","Optional: graphic with 'COMING SOON' date overlay in post"],
+    lighting:"Strong backlight from behind the frosted glass to create a glowing silhouette. The model in front of the frosted panel is lit dimly — just enough to be present.",
+    camera:"Shoot both through the frosted glass (silhouette) and from behind with the model between us and a glowing light source (no glass needed for the pure silhouette version).",
+    editing:"High contrast. Lift only the silhouette or partial reveal. Add 'COMING SOON — [DATE]' text overlay. Grade toward the studio's brand colour temperature.",
+    platforms:["Instagram","TikTok","Pinterest"],
+    tip:"Schedule this content for exactly 7 days before any launch. Run three teaser images/videos on days 7, 4, and 1 — each revealing fractionally more. The withholding creates the community conversation." }
+];
+
+// ─────────────────────────────────────────────
+// APP LOGIC
+// ─────────────────────────────────────────────
+let activeFilter = 'all';
+let activeSeries = 'all';
+let searchTerm = '';
+let expandedSet = new Set();
+
+const seriesLabels = { process:'Process & Studio', editorial:'Editorial', retro:'Retro-Futurism', lifestyle:'Lifestyle', original:'Original 40' };
+
+function getBadgeClass(aesthetic) {
+  const map = { streetwear:'badge-streetwear', afrocentric:'badge-afrocentric', luxury:'badge-luxury', minimal:'badge-minimal', edgy:'badge-edgy', futuristic:'badge-futuristic' };
+  return map[aesthetic] || 'badge-minimal';
+}
+function getSeriesBadgeClass(series) {
+  const map = { process:'badge-process', editorial:'badge-editorial', retro:'badge-retro', lifestyle:'badge-lifestyle', original:'badge-minimal' };
+  return map[series] || 'badge-minimal';
+}
+function getSeriesLabel(s) { return seriesLabels[s] || s; }
+
+function filterConcepts() {
+  return concepts.filter(c => {
+    const matchAesthetic = activeFilter === 'all' || c.aesthetic === activeFilter;
+    const matchSeries = activeSeries === 'all' || c.series === activeSeries;
+    const st = searchTerm.toLowerCase();
+    const matchSearch = !st || c.title.toLowerCase().includes(st) || c.vibe.toLowerCase().includes(st) ||
+      c.concept.toLowerCase().includes(st) || c.props.join(' ').toLowerCase().includes(st) ||
+      c.aesthetic.toLowerCase().includes(st);
+    return matchAesthetic && matchSeries && matchSearch;
+  });
+}
+
+function renderCards() {
+  const filtered = filterConcepts();
+  const grid = document.getElementById('grid');
+  const noResults = document.getElementById('no-results');
+  document.getElementById('stat-showing').textContent = filtered.length;
+  document.getElementById('count-label').textContent = filtered.length === concepts.length
+    ? 'Showing all 77 concepts' : `Showing ${filtered.length} of 77 concepts`;
+
+  if (filtered.length === 0) {
+    grid.innerHTML = '';
+    noResults.classList.remove('hidden');
+    return;
+  }
+  noResults.classList.add('hidden');
+
+  grid.innerHTML = filtered.map(c => {
+    const isExpanded = expandedSet.has(c.id);
+    return `
+    <div class="card rounded-2xl overflow-hidden border ${isExpanded ? 'expanded gold-border' : 'border-gray-800'}" id="card-${c.id}" style="border-color:${isExpanded?'#C9A84C':'#1e1e1e'}">
+      <div class="p-5 cursor-pointer" onclick="toggleCard(${c.id})">
+        <div class="flex items-start justify-between gap-3 mb-3">
+          <div class="flex-1">
+            <div class="text-xs font-mono mb-1" style="color:#444">#${String(c.id).padStart(2,'0')}</div>
+            <h3 class="text-base font-semibold leading-snug" style="letter-spacing:-0.01em">${c.title}</h3>
+          </div>
+          <div class="expand-icon text-gray-600 text-xl mt-0.5 flex-shrink-0">${isExpanded ? '×' : '+'}</div>
+        </div>
+        <div class="flex flex-wrap gap-1.5 mb-3">
+          <span class="badge ${getBadgeClass(c.aesthetic)}">${c.aesthetic}</span>
+          <span class="badge ${getSeriesBadgeClass(c.series)}">${getSeriesLabel(c.series)}</span>
+        </div>
+        <p class="text-sm leading-relaxed" style="color:#666">${c.vibe}</p>
+      </div>
+
+      <div class="card-body ${isExpanded ? 'open' : ''}" id="body-${c.id}">
+        <div class="border-t section-divider">
+
+          <div class="p-5 border-b section-divider">
+            <div class="section-label mb-2">Concept</div>
+            <p class="text-sm leading-relaxed" style="color:#aaa">${c.concept}</p>
+          </div>
+
+          <div class="p-5 border-b section-divider">
+            <div class="section-label mb-3">Props & wardrobe</div>
+            <div class="flex flex-wrap gap-2">
+              ${c.props.map(p => `<span class="prop-tag">${p}</span>`).join('')}
+            </div>
+          </div>
+
+          <div class="p-5 border-b section-divider">
+            <div class="section-label mb-2">Lighting</div>
+            <p class="text-sm leading-relaxed" style="color:#aaa">${c.lighting}</p>
+          </div>
+
+          <div class="p-5 border-b section-divider">
+            <div class="section-label mb-2">Camera direction</div>
+            <p class="text-sm leading-relaxed" style="color:#aaa">${c.camera}</p>
+          </div>
+
+          <div class="p-5 border-b section-divider">
+            <div class="section-label mb-2">Editing direction</div>
+            <p class="text-sm leading-relaxed" style="color:#aaa">${c.editing}</p>
+          </div>
+
+          <div class="p-5 border-b section-divider">
+            <div class="section-label mb-2">Best platforms</div>
+            <div class="flex flex-wrap gap-2">
+              ${c.platforms.map(p => `<span class="platform-tag">${p}</span>`).join('')}
+            </div>
+          </div>
+
+          <div class="p-5">
+            <div class="section-label mb-2">Pro tip</div>
+            <div class="tip-box">
+              <p class="text-sm leading-relaxed" style="color:#bba860">${c.tip}</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleCard(id) {
+  if (expandedSet.has(id)) {
+    expandedSet.delete(id);
+    const body = document.getElementById('body-' + id);
+    if (body) body.classList.remove('open');
+    const card = document.getElementById('card-' + id);
+    if (card) {
+      card.classList.remove('expanded');
+      card.style.borderColor = '#1e1e1e';
+    }
+  } else {
+    expandedSet.add(id);
+    const body = document.getElementById('body-' + id);
+    if (body) body.classList.add('open');
+    const card = document.getElementById('card-' + id);
+    if (card) {
+      card.classList.add('expanded');
+      card.style.borderColor = '#C9A84C';
+    }
+  }
+  const icon = document.querySelector('#card-' + id + ' .expand-icon');
+  if (icon) icon.textContent = expandedSet.has(id) ? '×' : '+';
+}
+
+// Filter pills
+document.querySelectorAll('.filter-pill').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    activeFilter = this.dataset.filter;
+    renderCards();
+  });
+});
+
+// Series tabs
+document.querySelectorAll('.series-tab').forEach(tab => {
+  tab.addEventListener('click', function() {
+    document.querySelectorAll('.series-tab').forEach(t => { t.classList.remove('active'); t.style.color = '#6b7280'; });
+    this.classList.add('active');
+    this.style.color = '#C9A84C';
+    activeSeries = this.dataset.series;
+    renderCards();
+  });
+});
+
+// Search
+document.getElementById('search').addEventListener('input', function() {
+  searchTerm = this.value;
+  renderCards();
+});
+
+// Export button — expand all visible
+document.getElementById('toggle-theme').addEventListener('click', function() {
+  const filtered = filterConcepts();
+  const allExpanded = filtered.every(c => expandedSet.has(c.id));
+  if (allExpanded) {
+    filtered.forEach(c => expandedSet.delete(c.id));
+    this.textContent = 'Expand All';
+  } else {
+    filtered.forEach(c => expandedSet.add(c.id));
+    this.textContent = 'Collapse All';
+  }
+  renderCards();
+  // re-bind toggle
+  document.getElementById('toggle-theme').addEventListener('click', arguments.callee);
+});
+
+// Initial render
+renderCards();
+
+// Hide loader
+setTimeout(() => {
+  document.getElementById('loading').style.display = 'none';
+  document.getElementById('app').style.display = 'block';
+}, 600);
+</script>
+</body>
+</html>
